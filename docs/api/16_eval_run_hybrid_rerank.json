@@ -16,10 +16,10 @@
         "mode": "hybrid_rerank",
         "sample_count": 22,
         "averages": {
-          "context_precision": 0.9697,
+          "context_precision": 0.9773,
           "context_recall": 0.9773,
-          "faithfulness": 0.9697,
-          "answer_relevancy": 0.7097
+          "faithfulness": 0.9682,
+          "answer_relevancy": 0.7083
         },
         "nan_counts": {
           "context_precision": 0,
@@ -32,25 +32,25 @@
             "context_precision": 1.0,
             "context_recall": 1.0,
             "faithfulness": 0.95,
-            "answer_relevancy": 0.7792
+            "answer_relevancy": 0.7779
           },
           "single_hop": {
             "context_precision": 1.0,
             "context_recall": 1.0,
             "faithfulness": 1.0,
-            "answer_relevancy": 0.6447
+            "answer_relevancy": 0.6453
           },
           "multi_hop": {
-            "context_precision": 0.8889,
+            "context_precision": 0.9167,
             "context_recall": 0.9167,
-            "faithfulness": 0.9722,
-            "answer_relevancy": 0.6589
+            "faithfulness": 0.9667,
+            "answer_relevancy": 0.6552
           }
         },
         "failure_counts": {
-          "PASS": 17,
+          "PASS": 16,
           "HALLUCINATION": 1,
-          "ANSWER_RELEVANCY_FAILURE": 3,
+          "ANSWER_RELEVANCY_FAILURE": 4,
           "RANKING_FAILURE": 1,
           "RETRIEVAL_FAILURE": 1
         },
@@ -85,7 +85,7 @@
             "context_precision": 1.0,
             "context_recall": 1.0,
             "faithfulness": 1.0,
-            "answer_relevancy": 0.6249
+            "answer_relevancy": 0.6502
           },
           "diagnosis": {
             "primary_failure": "PASS",
@@ -111,7 +111,7 @@
             "context_precision": 1.0,
             "context_recall": 1.0,
             "faithfulness": 1.0,
-            "answer_relevancy": 0.8968
+            "answer_relevancy": 0.8794
           },
           "diagnosis": {
             "primary_failure": "PASS",
@@ -125,7 +125,7 @@
           "qa_id": "GQA-03",
           "query_type": "exact_keyword",
           "question": "INC-P3 등급 보안사고는 언제까지 보고해야 하나요?",
-          "answer": "INC-P3 보안사고는 4시간 이내 보고해야 합니다.",
+          "answer": "INC-P3 등급 보안사고는 4시간 이내 보고해야 합니다.",
           "ground_truth": "INC-P3(보통)는 악성메일 클릭, 비인가 소프트웨어 설치 등의 사고로 4시간 이내에 보고해야 한다.",
           "retrieved_chunks": [
             "IT-001_5_b706651a",
@@ -137,7 +137,7 @@
             "context_precision": 1.0,
             "context_recall": 1.0,
             "faithfulness": 1.0,
-            "answer_relevancy": 0.8449
+            "answer_relevancy": 0.9981
           },
           "diagnosis": {
             "primary_failure": "PASS",
@@ -163,7 +163,7 @@
             "context_precision": 1.0,
             "context_recall": 1.0,
             "faithfulness": 1.0,
-            "answer_relevancy": 0.9272
+            "answer_relevancy": 0.9079
           },
           "diagnosis": {
             "primary_failure": "PASS",
@@ -189,7 +189,7 @@
             "context_precision": 1.0,
             "context_recall": 1.0,
             "faithfulness": 1.0,
-            "answer_relevancy": 0.6321
+            "answer_relevancy": 0.6336
           },
           "diagnosis": {
             "primary_failure": "PASS",
@@ -215,7 +215,7 @@
             "context_precision": 1.0,
             "context_recall": 1.0,
             "faithfulness": 0.5,
-            "answer_relevancy": 0.8687
+            "answer_relevancy": 0.849
           },
           "diagnosis": {
             "primary_failure": "HALLUCINATION",
@@ -243,7 +243,7 @@
             "context_precision": 1.0,
             "context_recall": 1.0,
             "faithfulness": 1.0,
-            "answer_relevancy": 0.4046
+            "answer_relevancy": 0.4047
           },
           "diagnosis": {
             "primary_failure": "ANSWER_RELEVANCY_FAILURE",
@@ -271,7 +271,7 @@
             "context_precision": 1.0,
             "context_recall": 1.0,
             "faithfulness": 1.0,
-            "answer_relevancy": 0.8383
+            "answer_relevancy": 0.8412
           },
           "diagnosis": {
             "primary_failure": "PASS",
@@ -285,7 +285,7 @@
           "qa_id": "GQA-09",
           "query_type": "single_hop",
           "question": "사내 비밀번호는 어떤 규칙으로 만들어야 하나요?",
-          "answer": "비밀번호는 12자 이상으로 영문 대·소문자, 숫자, 특수문자 중 3종 이상을 조합하여야 합니다. 최근 5회 사용한 비밀번호는 재사용할 수 없으며, 90일마다 변경해야 합니다.",
+          "answer": "비밀번호는 12자 이상으로 영문 대·소문자, 숫자, 특수문자 중 3종 이상을 조합하여야 합니다.",
           "ground_truth": "비밀번호는 12자 이상으로 영문 대·소문자, 숫자, 특수문자 중 3종 이상을 조합해야 하며, 90일마다 변경하고 최근 5회 사용한 비밀번호는 재사용할 수 없다.",
           "retrieved_chunks": [
             "IT-001_2_99a44da9",
@@ -297,7 +297,7 @@
             "context_precision": 1.0,
             "context_recall": 1.0,
             "faithfulness": 1.0,
-            "answer_relevancy": 0.6492
+            "answer_relevancy": 0.6471
           },
           "diagnosis": {
             "primary_failure": "PASS",
@@ -349,7 +349,7 @@
             "context_precision": 1.0,
             "context_recall": 1.0,
             "faithfulness": 1.0,
-            "answer_relevancy": 0.4718
+            "answer_relevancy": 0.4216
           },
           "diagnosis": {
             "primary_failure": "ANSWER_RELEVANCY_FAILURE",
@@ -393,7 +393,7 @@
           "qa_id": "GQA-13",
           "query_type": "multi_hop",
           "question": "업무용 노트북을 분실하면 언제까지 어디에 신고해야 하고, 어떤 보안사고 등급이며, 변상은 어떻게 하나요?",
-          "answer": "업무용 노트북을 분실하면 1시간 이내에 보안팀(내선 7119)에 신고해야 합니다. 업무용 기기 분실은 보안사고 등급 INC-P2 높음이며, 1시간 이내 보안팀에 보고해야 합니다. 분실한 자산은 잔존가액을 기준으로 변상합니다.",
+          "answer": "업무용 노트북을 분실한 경우 1시간 이내에 보안팀(내선 7119)에 신고해야 합니다. 업무용 기기 분실은 보안사고 등급 INC-P2 높음이며, 1시간 이내 보안팀에 보고해야 합니다. 분실한 자산은 잔존가액을 기준으로 변상합니다.",
           "ground_truth": "업무용 기기 분실은 1시간 이내에 보안팀(내선 7119)에 신고해야 하며 INC-P2(높음) 등급 보안사고에 해당한다. 분실한 자산은 잔존가액을 기준으로 변상한다.",
           "retrieved_chunks": [
             "IT-001_4_a935ff9e",
@@ -405,7 +405,7 @@
             "context_precision": 1.0,
             "context_recall": 1.0,
             "faithfulness": 1.0,
-            "answer_relevancy": 0.821
+            "answer_relevancy": 0.8804
           },
           "diagnosis": {
             "primary_failure": "PASS",
@@ -419,7 +419,7 @@
           "qa_id": "GQA-14",
           "query_type": "multi_hop",
           "question": "A 등급을 받은 직원의 성과급 지급률은 얼마이고, 평가 결과에 이의가 있으면 처리 기한은 어떻게 되나요?",
-          "answer": "A 등급 직원의 성과급 지급률은 150%입니다. 평가 결과에 이의가 있으면 결과 통보일로부터 7일 이내에 이의신청서(HR-F-033)를 인사팀에 제출할 수 있으며, 인사팀은 접수일로부터 14일 이내에 평가조정위원회를 열어 재심의 결과를 통보합니다.",
+          "answer": "A 등급의 성과급 지급률은 150%입니다. 평가 결과에 이의가 있으면 결과 통보일로부터 7일 이내에 이의신청서(HR-F-033)를 인사팀에 제출할 수 있으며, 인사팀은 접수일로부터 14일 이내에 평가조정위원회를 열어 재심의 결과를 통보합니다.",
           "ground_truth": "A 등급의 성과급 지급률은 150%이다. 이의가 있으면 결과 통보일로부터 7일 이내에 이의신청서(HR-F-033)를 제출하고, 인사팀은 접수일로부터 14일 이내에 재심의 결과를 통보한다.",
           "retrieved_chunks": [
             "HR-002_2_60f53a1f",
@@ -431,7 +431,7 @@
             "context_precision": 1.0,
             "context_recall": 1.0,
             "faithfulness": 1.0,
-            "answer_relevancy": 0.8827
+            "answer_relevancy": 0.7987
           },
           "diagnosis": {
             "primary_failure": "PASS",
@@ -457,7 +457,7 @@
             "context_precision": 1.0,
             "context_recall": 1.0,
             "faithfulness": 1.0,
-            "answer_relevancy": 0.8584
+            "answer_relevancy": 0.8868
           },
           "diagnosis": {
             "primary_failure": "PASS",
@@ -483,7 +483,7 @@
             "context_precision": 1.0,
             "context_recall": 1.0,
             "faithfulness": 1.0,
-            "answer_relevancy": 0.5417
+            "answer_relevancy": 0.5674
           },
           "diagnosis": {
             "primary_failure": "PASS",
@@ -497,7 +497,7 @@
           "qa_id": "GQA-17",
           "query_type": "exact_keyword",
           "question": "PUR-120의 결재 기준은 무엇인가요?",
-          "answer": "PUR-120 일반 구매는 1,000,000원 초과 10,000,000원 이하이며, 본부장 결재와 견적서 2부 이상 비교가 필요합니다.",
+          "answer": "PUR-120 일반 구매는 본부장 결재가 필요하며, 견적서 2부 이상을 비교해야 합니다.",
           "ground_truth": "PUR-120 일반 구매는 1,000,000원 초과 10,000,000원 이하 구매로, 본부장 결재를 받고 견적서 2부 이상을 비교해야 한다.",
           "retrieved_chunks": [
             "FIN-003_1_dcae876b",
@@ -509,7 +509,7 @@
             "context_precision": 1.0,
             "context_recall": 1.0,
             "faithfulness": 1.0,
-            "answer_relevancy": 0.813
+            "answer_relevancy": 0.719
           },
           "diagnosis": {
             "primary_failure": "PASS",
@@ -523,7 +523,7 @@
           "qa_id": "GQA-18",
           "query_type": "exact_keyword",
           "question": "SR-P2 요청은 언제까지 처리되나요?",
-          "answer": "SR-P2 요청은 2시간 이내 착수하고, 1영업일 이내 해결합니다.",
+          "answer": "SR-P2 요청은 2시간 이내 착수하고 1영업일 이내 해결합니다.",
           "ground_truth": "SR-P2(높음) 요청은 접수 후 2시간 이내에 착수하고 1영업일 이내에 해결해야 한다.",
           "retrieved_chunks": [
             "IT-002_1_e214ead5",
@@ -535,7 +535,7 @@
             "context_precision": 1.0,
             "context_recall": 1.0,
             "faithfulness": 1.0,
-            "answer_relevancy": 0.865
+            "answer_relevancy": 0.8792
           },
           "diagnosis": {
             "primary_failure": "PASS",
@@ -549,7 +549,7 @@
           "qa_id": "GQA-19",
           "query_type": "exact_keyword",
           "question": "ZONE-C 출입 조건은 무엇인가요?",
-          "answer": "ZONE-C 제한구역은 사전 승인된 인원만 출입할 수 있습니다.",
+          "answer": "ZONE-C 제한구역(서버실, 연구소)은 사전 승인된 인원만 출입할 수 있으며, 출입 기록은 1년 보관합니다.",
           "ground_truth": "ZONE-C 제한구역(서버실, 연구소)은 사전 승인된 인원만 출입할 수 있으며 출입 기록은 1년간 보관한다.",
           "retrieved_chunks": [
             "GA-002_1_5a038418",
@@ -561,7 +561,7 @@
             "context_precision": 1.0,
             "context_recall": 1.0,
             "faithfulness": 1.0,
-            "answer_relevancy": 0.7775
+            "answer_relevancy": 0.6956
           },
           "diagnosis": {
             "primary_failure": "PASS",
@@ -587,7 +587,7 @@
             "context_precision": 1.0,
             "context_recall": 1.0,
             "faithfulness": 1.0,
-            "answer_relevancy": 0.5063
+            "answer_relevancy": 0.5593
           },
           "diagnosis": {
             "primary_failure": "PASS",
@@ -601,7 +601,7 @@
           "qa_id": "GQA-21",
           "query_type": "multi_hop",
           "question": "해외 연수 중 숙박비와 일비는 어떤 기준으로 지급되고, 연수 후 2년 안에 퇴직하면 어떻게 되나요?",
-          "answer": "연수 중 숙박비와 일비는 출장 및 경비 처리 규정의 해외 출장 기준을 준용합니다. 해외 출장 숙박비 한도는 1박 미화 250달러이며, 뉴욕·런던·도쿄는 1박 350달러입니다. 일비의 구체적인 지급 기준은 제공된 문맥에 기재되어 있지 않습니다. 연수 종료 후 2년 이내에 퇴직하면 연수 비용을 근무하지 않은 기간에 비례하여 반환해야 합니다.",
+          "answer": "해외 연수 중 숙박비와 일비는 해외 출장 기준을 준용하며, 숙박비는 1박 미화 250달러이고 뉴욕·런던·도쿄는 350달러입니다. 제공된 규정에는 해외 연수 중 일비의 구체적인 금액이 기재되어 있지 않습니다. 연수 종료 후 2년 이내 퇴직하면 연수 비용을 근무하지 않은 기간에 비례하여 반환해야 합니다.",
           "ground_truth": "해외 연수 중 숙박비와 일비는 해외 출장 기준을 준용하여 숙박비 1박 미화 250달러(뉴욕·런던·도쿄 350달러), 일비 1일 미화 80달러가 적용된다. 연수 종료 후 2년 이내 퇴직하면 근무하지 않은 기간에 비례하여 연수 비용을 반환한다.",
           "retrieved_chunks": [
             "HR-004_3_53aef845",
@@ -610,9 +610,9 @@
           ],
           "source_hit": true,
           "scores": {
-            "context_precision": 0.8333,
+            "context_precision": 1.0,
             "context_recall": 0.5,
-            "faithfulness": 0.8333,
+            "faithfulness": 0.8,
             "answer_relevancy": 0.0
           },
           "diagnosis": {
@@ -631,7 +631,7 @@
           "qa_id": "GQA-22",
           "query_type": "multi_hop",
           "question": "퇴사할 때 시스템 계정과 회사에서 받은 노트북은 각각 어떻게 처리되나요?",
-          "answer": "퇴사자의 모든 시스템 계정은 최종 근무일 18시에 비활성화하고 30일 후 삭제합니다. 회사에서 받은 노트북을 포함한 모든 자산은 최종 근무일까지 총무팀에 반납해야 하며, 반납 확인서가 있어야 퇴직 정산이 진행됩니다.",
+          "answer": "퇴사자의 모든 시스템 계정은 최종 근무일 18시에 비활성화되고 30일 후 삭제됩니다. 회사에서 받은 노트북을 포함한 모든 자산은 최종 근무일까지 총무팀에 반납해야 하며, 반납 확인서가 있어야 퇴직 정산이 진행됩니다.",
           "ground_truth": "퇴사자의 모든 계정은 최종 근무일 18시에 비활성화되고 30일 후 삭제된다. 노트북 등 자산은 최종 근무일까지 총무팀에 반납해야 하며 반납 확인서가 있어야 퇴직 정산이 진행된다.",
           "retrieved_chunks": [
             "IT-002_3_0033c4ca",
@@ -643,21 +643,23 @@
             "context_precision": 1.0,
             "context_recall": 1.0,
             "faithfulness": 1.0,
-            "answer_relevancy": 0.5194
+            "answer_relevancy": 0.4937
           },
           "diagnosis": {
-            "primary_failure": "PASS",
+            "primary_failure": "ANSWER_RELEVANCY_FAILURE",
             "failure_types": [
-              "PASS"
+              "ANSWER_RELEVANCY_FAILURE"
             ],
-            "prescriptions": []
+            "prescriptions": [
+              "[Low Answer Relevancy] 질문 의도와 답변 불일치(동문서답·과잉 답변·근거 없음 응답) -> Query Rewrite, 질문 항목별로 답하도록 답변 형식 지시."
+            ]
           }
         }
       ],
       "elapsed_sec": 48.5,
-      "saved_to": "results/evaluations/20261201_114918_hybrid_rerank.json"
+      "saved_to": "results/evaluations/20261201_115955_hybrid_rerank.json"
     },
     "errors": null,
-    "timestamp": "2026-12-01T02:49:18.826534+00:00"
+    "timestamp": "2026-12-01T02:59:55.669500+00:00"
   }
 }

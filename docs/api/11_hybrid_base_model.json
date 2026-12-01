@@ -101,14 +101,14 @@
           "cpu": "인텔 코어 i9-14900HX",
           "gpu": "NVIDIA RTX 4070",
           "ram_gb": 32,
-          "rrf_score": 0.030478,
+          "rrf_score": 0.030451,
           "bm25_rank": 4,
-          "vector_rank": 25,
+          "vector_rank": 26,
           "model_code_rank": 4
         }
       ]
     },
     "errors": null,
-    "timestamp": "2026-12-01T02:47:41.101090+00:00"
+    "timestamp": "2026-12-01T02:58:15.629495+00:00"
   }
 }

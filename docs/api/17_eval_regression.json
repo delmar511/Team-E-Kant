@@ -16,10 +16,10 @@
         "mode": "vector_only",
         "sample_count": 22,
         "averages": {
-          "context_precision": 0.7917,
+          "context_precision": 0.8106,
           "context_recall": 0.9091,
-          "faithfulness": 0.9091,
-          "answer_relevancy": 0.6929
+          "faithfulness": 0.9545,
+          "answer_relevancy": 0.6789
         },
         "nan_counts": {
           "context_precision": 0,
@@ -32,29 +32,29 @@
             "context_precision": 0.8833,
             "context_recall": 1.0,
             "faithfulness": 0.95,
-            "answer_relevancy": 0.7887
+            "answer_relevancy": 0.7878
           },
           "single_hop": {
             "context_precision": 0.9167,
             "context_recall": 1.0,
             "faithfulness": 1.0,
-            "answer_relevancy": 0.6387
+            "answer_relevancy": 0.5865
           },
           "multi_hop": {
-            "context_precision": 0.5139,
+            "context_precision": 0.5833,
             "context_recall": 0.6667,
-            "faithfulness": 0.75,
-            "answer_relevancy": 0.5874
+            "faithfulness": 0.9167,
+            "answer_relevancy": 0.5898
           }
         },
         "failure_counts": {
-          "RANKING_FAILURE": 5,
+          "RANKING_FAILURE": 4,
           "PASS": 12,
-          "HALLUCINATION": 3,
-          "ANSWER_RELEVANCY_FAILURE": 4,
+          "HALLUCINATION": 2,
+          "ANSWER_RELEVANCY_FAILURE": 5,
           "RETRIEVAL_FAILURE": 3
         },
-        "dominant_failure": "RANKING_FAILURE",
+        "dominant_failure": "ANSWER_RELEVANCY_FAILURE",
         "mode_prescriptions": [
           "[Low Recall] 1차 검색에서 정답 근거가 누락됨 -> BM25 가중치 상향(규정 코드·고유명사 질의), 부서·문서 메타데이터 Pre-filtering 적용, 1차 후보 수(First-stage K) 확대.",
           "[Low Precision] 근거는 찾았지만 하위 순위로 밀림/노이즈 문맥 과다 -> 2단계 Re-ranking(LLM·Cross-Encoder) 도입, 최종 Top-K 축소.",
@@ -66,10 +66,10 @@
         "mode": "hybrid_rerank",
         "sample_count": 22,
         "averages": {
-          "context_precision": 0.9697,
+          "context_precision": 0.9773,
           "context_recall": 0.9773,
-          "faithfulness": 0.9697,
-          "answer_relevancy": 0.7097
+          "faithfulness": 0.9682,
+          "answer_relevancy": 0.7083
         },
         "nan_counts": {
           "context_precision": 0,
@@ -82,25 +82,25 @@
             "context_precision": 1.0,
             "context_recall": 1.0,
             "faithfulness": 0.95,
-            "answer_relevancy": 0.7792
+            "answer_relevancy": 0.7779
           },
           "single_hop": {
             "context_precision": 1.0,
             "context_recall": 1.0,
             "faithfulness": 1.0,
-            "answer_relevancy": 0.6447
+            "answer_relevancy": 0.6453
           },
           "multi_hop": {
-            "context_precision": 0.8889,
+            "context_precision": 0.9167,
             "context_recall": 0.9167,
-            "faithfulness": 0.9722,
-            "answer_relevancy": 0.6589
+            "faithfulness": 0.9667,
+            "answer_relevancy": 0.6552
           }
         },
         "failure_counts": {
-          "PASS": 17,
+          "PASS": 16,
           "HALLUCINATION": 1,
-          "ANSWER_RELEVANCY_FAILURE": 3,
+          "ANSWER_RELEVANCY_FAILURE": 4,
           "RANKING_FAILURE": 1,
           "RETRIEVAL_FAILURE": 1
         },
@@ -113,29 +113,29 @@
         ]
       },
       "improvement_delta": {
-        "context_precision": 0.178,
+        "context_precision": 0.1667,
         "context_recall": 0.0682,
-        "faithfulness": 0.0606,
-        "answer_relevancy": 0.0168
+        "faithfulness": 0.0137,
+        "answer_relevancy": 0.0294
       },
       "improvement_delta_by_query_type": {
         "exact_keyword": {
           "context_precision": 0.1167,
           "context_recall": 0.0,
           "faithfulness": 0.0,
-          "answer_relevancy": -0.0095
+          "answer_relevancy": -0.0099
         },
         "single_hop": {
           "context_precision": 0.0833,
           "context_recall": 0.0,
           "faithfulness": 0.0,
-          "answer_relevancy": 0.006
+          "answer_relevancy": 0.0588
         },
         "multi_hop": {
-          "context_precision": 0.375,
+          "context_precision": 0.3334,
           "context_recall": 0.25,
-          "faithfulness": 0.2222,
-          "answer_relevancy": 0.0715
+          "faithfulness": 0.05,
+          "answer_relevancy": 0.0654
         }
       },
       "regressed_metrics": [],
@@ -144,6 +144,6 @@
       "elapsed_sec": 0.0
     },
     "errors": null,
-    "timestamp": "2026-12-01T02:49:18.854424+00:00"
+    "timestamp": "2026-12-01T02:59:55.703332+00:00"
   }
 }

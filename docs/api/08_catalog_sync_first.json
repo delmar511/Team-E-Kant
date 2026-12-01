@@ -18,9 +18,9 @@
       "inserted": 1000,
       "batch_size": 100,
       "batches": 10,
-      "elapsed_sec": 8.73
+      "elapsed_sec": 7.92
     },
     "errors": null,
-    "timestamp": "2026-12-01T02:47:36.369483+00:00"
+    "timestamp": "2026-12-01T02:58:10.599381+00:00"
   }
 }

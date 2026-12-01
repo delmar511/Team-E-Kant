@@ -140,7 +140,15 @@ INFO:     Uvicorn running on http://127.0.0.1:8010 (Press CTRL+C to quit)
 INFO:     127.0.0.1:53657 - "POST /v1/chatbot/ask HTTP/1.1" 422 Unprocessable Entity
 ```
 
-<!-- 캡처 이미지: docs/images/01_lifespan.png, docs/images/02_validation_422.png -->
+### 캡처
+
+**lifespan 초기화 로그**
+
+![lifespan 초기화 로그](docs/images/01_lifespan.png)
+
+**422 검증 실패 응답**
+
+![422 검증 실패 응답](docs/images/02_validation_422.png)
 
 ---
 
@@ -247,7 +255,27 @@ small 은 경비 코드 표가 3~4개 항목씩 나뉘어 코드 단위 검색 �
 
 고정 문구: `"제공된 사내 규정에서 질문에 대한 근거를 찾을 수 없습니다. 정확한 내용은 담당 부서에 문의해 주세요."`
 
-<!-- 캡처 이미지: docs/images/03_chunks_preview.png, 04_index_skipped.png, 05_ask.png -->
+### 캡처
+
+**chunks/preview**
+
+![chunks/preview](docs/images/03_chunks_preview.png)
+
+**documents/index 1차**
+
+![documents/index 1차](docs/images/04_index_first.png)
+
+**documents/index 2차 (skipped_chunks)**
+
+![documents/index 2차 (skipped_chunks)](docs/images/05_index_second.png)
+
+**ask — 인용 출처**
+
+![ask — 인용 출처](docs/images/06_ask.png)
+
+**ask — 근거 없음**
+
+![ask — 근거 없음](docs/images/07_ask_no_evidence.png)
 
 ---
 
@@ -364,7 +392,27 @@ small 은 경비 코드 표가 3~4개 항목씩 나뉘어 코드 단위 검색 �
 같은 라인업의 파생 모델 18개 중 CPU·GPU·RAM 이 모두 일치하는 `ZEN-G15-R7-4070-32G` 가 1단계(`spec_match_score` 1.0)와 2단계 모두에서 1위입니다.
 추천 사유는 조회·장바구니 모델코드, 검색어, 리뷰 메모를 직접 언급하고, 리뷰에 근거가 없는 '발열' 항목은 없다고 밝힙니다.
 
-<!-- 시연 영상/캡처: docs/images/06_catalog_sync.png, 07_hybrid_rank1.png, 08_personalized.png -->
+### 캡처
+
+**catalog/sync 로그**
+
+![catalog/sync 로그](docs/images/08_catalog_sync_log.png)
+
+**catalog/sync 응답 (1차/2차)**
+
+![catalog/sync 응답 (1차/2차)](docs/images/09_catalog_sync_response.png)
+
+**search/hybrid — 모델코드 1위**
+
+![search/hybrid — 모델코드 1위](docs/images/10_hybrid_rank1.png)
+
+**search/hybrid — Pre-filter**
+
+![search/hybrid — Pre-filter](docs/images/11_hybrid_prefilter.png)
+
+**personalized**
+
+![personalized](docs/images/12_personalized.png)
 
 ---
 
@@ -487,7 +535,19 @@ exact_keyword 는 벡터도 정답 청크를 Top-3 안에는 넣었지만 순위
 
 시연에서는 `{"reuse_latest_runs": true}` 로 직전 두 `/run` 결과(`results/evaluations/`)를 재사용했습니다. 이 값을 `false`(기본)로 두면 두 모드를 새로 평가합니다.
 
-<!-- 캡처 이미지: docs/images/09_eval_dataset.png, 10_eval_run_vector_only.png, 11_regression.png -->
+### 캡처
+
+**evaluations/dataset**
+
+![evaluations/dataset](docs/images/13_eval_dataset.png)
+
+**evaluations/run — vector_only RETRIEVAL_FAILURE**
+
+![evaluations/run — vector_only RETRIEVAL_FAILURE](docs/images/14_eval_run_vector_only.png)
+
+**evaluations/regression — regression_passed: true**
+
+![evaluations/regression — regression_passed: true](docs/images/15_regression.png)
 
 ### 한계와 해석
 
