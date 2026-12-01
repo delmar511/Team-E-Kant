@@ -1,0 +1,36 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/v1/chatbot/ask",
+    "body": {
+      "question": "",
+      "department": "MARKETING",
+      "top_k": 50
+    }
+  },
+  "status_code": 422,
+  "response": {
+    "success": false,
+    "code": "VALIDATION_ERROR",
+    "message": "요청 값 검증에 실패했습니다.",
+    "data": null,
+    "errors": [
+      {
+        "field": "body.question",
+        "message": "String should have at least 2 characters",
+        "type": "string_too_short"
+      },
+      {
+        "field": "body.department",
+        "message": "Input should be 'HR', 'FINANCE', 'IT' or 'GA'",
+        "type": "literal_error"
+      },
+      {
+        "field": "body.top_k",
+        "message": "Input should be less than or equal to 10",
+        "type": "less_than_equal"
+      }
+    ],
+    "timestamp": "2026-12-01T02:47:20.798374+00:00"
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/v1/evaluations/regression",
+    "body": {
+      "reuse_latest_runs": true
+    }
+  },
+  "status_code": 200,
+  "response": {
+    "success": true,
+    "code": "SUCCESS",
+    "message": "회귀 검증이 완료되었습니다.",
+    "data": {
+      "baseline_vector_only": {
+        "mode": "vector_only",
+        "sample_count": 22,
+        "averages": {
+          "context_precision": 0.7917,
+          "context_recall": 0.9091,
+          "faithfulness": 0.9091,
+          "answer_relevancy": 0.6929
+        },
+        "nan_counts": {
+          "context_precision": 0,
+          "context_recall": 0,
+          "faithfulness": 0,
+          "answer_relevancy": 0
+        },
+        "averages_by_query_type": {
+          "exact_keyword": {
+            "context_precision": 0.8833,
+            "context_recall": 1.0,
+            "faithfulness": 0.95,
+            "answer_relevancy": 0.7887
+          },
+          "single_hop": {
+            "context_precision": 0.9167,
+            "context_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_relevancy": 0.6387
+          },
+          "multi_hop": {
+            "context_precision": 0.5139,
+            "context_recall": 0.6667,
+            "faithfulness": 0.75,
+            "answer_relevancy": 0.5874
+          }
+        },
+        "failure_counts": {
+          "RANKING_FAILURE": 5,
+          "PASS": 12,
+          "HALLUCINATION": 3,
+          "ANSWER_RELEVANCY_FAILURE": 4,
+          "RETRIEVAL_FAILURE": 3
+        },
+        "dominant_failure": "RANKING_FAILURE",
+        "mode_prescriptions": [
+          "[Low Recall] 1차 검색에서 정답 근거가 누락됨 -> BM25 가중치 상향(규정 코드·고유명사 질의), 부서·문서 메타데이터 Pre-filtering 적용, 1차 후보 수(First-stage K) 확대.",
+          "[Low Precision] 근거는 찾았지만 하위 순위로 밀림/노이즈 문맥 과다 -> 2단계 Re-ranking(LLM·Cross-Encoder) 도입, 최종 Top-K 축소.",
+          "[Low Faithfulness] 문맥에 없는 내용 생성 -> 시스템 프롬프트에 근거 외 생성 금지 명시, CitedAnswerOutput 스키마로 문장별 인용 강제, 인용 번호 역검증.",
+          "[Low Answer Relevancy] 질문 의도와 답변 불일치(동문서답·과잉 답변·근거 없음 응답) -> Query Rewrite, 질문 항목별로 답하도록 답변 형식 지시."
+        ]
+      },
+      "improved_hybrid_rerank": {
+        "mode": "hybrid_rerank",
+        "sample_count": 22,
+        "averages": {
+          "context_precision": 0.9697,
+          "context_recall": 0.9773,
+          "faithfulness": 0.9697,
+          "answer_relevancy": 0.7097
+        },
+        "nan_counts": {
+          "context_precision": 0,
+          "context_recall": 0,
+          "faithfulness": 0,
+          "answer_relevancy": 0
+        },
+        "averages_by_query_type": {
+          "exact_keyword": {
+            "context_precision": 1.0,
+            "context_recall": 1.0,
+            "faithfulness": 0.95,
+            "answer_relevancy": 0.7792
+          },
+          "single_hop": {
+            "context_precision": 1.0,
+            "context_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_relevancy": 0.6447
+          },
+          "multi_hop": {
+            "context_precision": 0.8889,
+            "context_recall": 0.9167,
+            "faithfulness": 0.9722,
+            "answer_relevancy": 0.6589
+          }
+        },
+        "failure_counts": {
+          "PASS": 17,
+          "HALLUCINATION": 1,
+          "ANSWER_RELEVANCY_FAILURE": 3,
+          "RANKING_FAILURE": 1,
+          "RETRIEVAL_FAILURE": 1
+        },
+        "dominant_failure": "ANSWER_RELEVANCY_FAILURE",
+        "mode_prescriptions": [
+          "[Low Recall] 1차 검색에서 정답 근거가 누락됨 -> BM25 가중치 상향(규정 코드·고유명사 질의), 부서·문서 메타데이터 Pre-filtering 적용, 1차 후보 수(First-stage K) 확대.",
+          "[Low Precision] 근거는 찾았지만 하위 순위로 밀림/노이즈 문맥 과다 -> 2단계 Re-ranking(LLM·Cross-Encoder) 도입, 최종 Top-K 축소.",
+          "[Low Faithfulness] 문맥에 없는 내용 생성 -> 시스템 프롬프트에 근거 외 생성 금지 명시, CitedAnswerOutput 스키마로 문장별 인용 강제, 인용 번호 역검증.",
+          "[Low Answer Relevancy] 질문 의도와 답변 불일치(동문서답·과잉 답변·근거 없음 응답) -> Query Rewrite, 질문 항목별로 답하도록 답변 형식 지시."
+        ]
+      },
+      "improvement_delta": {
+        "context_precision": 0.178,
+        "context_recall": 0.0682,
+        "faithfulness": 0.0606,
+        "answer_relevancy": 0.0168
+      },
+      "improvement_delta_by_query_type": {
+        "exact_keyword": {
+          "context_precision": 0.1167,
+          "context_recall": 0.0,
+          "faithfulness": 0.0,
+          "answer_relevancy": -0.0095
+        },
+        "single_hop": {
+          "context_precision": 0.0833,
+          "context_recall": 0.0,
+          "faithfulness": 0.0,
+          "answer_relevancy": 0.006
+        },
+        "multi_hop": {
+          "context_precision": 0.375,
+          "context_recall": 0.25,
+          "faithfulness": 0.2222,
+          "answer_relevancy": 0.0715
+        }
+      },
+      "regressed_metrics": [],
+      "regression_passed": true,
+      "criteria": "4개 지표 모두 산출 + 어떤 지표도 0.02 초과 하락 없음 + 평균 개선폭 > 0",
+      "elapsed_sec": 0.0
+    },
+    "errors": null,
+    "timestamp": "2026-12-01T02:49:18.854424+00:00"
+  }
+}

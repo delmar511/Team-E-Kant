@@ -1,0 +1,112 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/v1/chatbot/documents/index",
+    "body": {
+      "chunk_strategy": "small"
+    }
+  },
+  "status_code": 200,
+  "response": {
+    "success": true,
+    "code": "SUCCESS",
+    "message": "증분 인덱싱이 완료되었습니다.",
+    "data": {
+      "chunk_strategy": "small",
+      "total_documents": 12,
+      "total_chunks": 61,
+      "indexed_chunks": 0,
+      "skipped_chunks": 61,
+      "deleted_chunks": 0,
+      "embedding_calls_saved": 61,
+      "documents": [
+        {
+          "doc_id": "FIN-001",
+          "total_chunks": 7,
+          "indexed_chunks": 0,
+          "skipped_chunks": 7,
+          "deleted_chunks": 0
+        },
+        {
+          "doc_id": "FIN-002",
+          "total_chunks": 4,
+          "indexed_chunks": 0,
+          "skipped_chunks": 4,
+          "deleted_chunks": 0
+        },
+        {
+          "doc_id": "FIN-003",
+          "total_chunks": 5,
+          "indexed_chunks": 0,
+          "skipped_chunks": 5,
+          "deleted_chunks": 0
+        },
+        {
+          "doc_id": "FIN-004",
+          "total_chunks": 3,
+          "indexed_chunks": 0,
+          "skipped_chunks": 3,
+          "deleted_chunks": 0
+        },
+        {
+          "doc_id": "GA-001",
+          "total_chunks": 5,
+          "indexed_chunks": 0,
+          "skipped_chunks": 5,
+          "deleted_chunks": 0
+        },
+        {
+          "doc_id": "GA-002",
+          "total_chunks": 3,
+          "indexed_chunks": 0,
+          "skipped_chunks": 3,
+          "deleted_chunks": 0
+        },
+        {
+          "doc_id": "HR-001",
+          "total_chunks": 8,
+          "indexed_chunks": 0,
+          "skipped_chunks": 8,
+          "deleted_chunks": 0
+        },
+        {
+          "doc_id": "HR-002",
+          "total_chunks": 5,
+          "indexed_chunks": 0,
+          "skipped_chunks": 5,
+          "deleted_chunks": 0
+        },
+        {
+          "doc_id": "HR-003",
+          "total_chunks": 5,
+          "indexed_chunks": 0,
+          "skipped_chunks": 5,
+          "deleted_chunks": 0
+        },
+        {
+          "doc_id": "HR-004",
+          "total_chunks": 5,
+          "indexed_chunks": 0,
+          "skipped_chunks": 5,
+          "deleted_chunks": 0
+        },
+        {
+          "doc_id": "IT-001",
+          "total_chunks": 7,
+          "indexed_chunks": 0,
+          "skipped_chunks": 7,
+          "deleted_chunks": 0
+        },
+        {
+          "doc_id": "IT-002",
+          "total_chunks": 4,
+          "indexed_chunks": 0,
+          "skipped_chunks": 4,
+          "deleted_chunks": 0
+        }
+      ]
+    },
+    "errors": null,
+    "timestamp": "2026-12-01T02:47:24.464112+00:00"
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/v1/recommend/search/hybrid",
+    "body": {
+      "query": "ZEN-G15-R7-4070-32G",
+      "top_k": 5
+    }
+  },
+  "status_code": 200,
+  "response": {
+    "success": true,
+    "code": "SUCCESS",
+    "message": "요청이 성공적으로 처리되었습니다.",
+    "data": {
+      "query": "ZEN-G15-R7-4070-32G",
+      "query_tokens": [
+        "zen-g15-r7-4070-32g",
+        "zeng15r7407032g",
+        "zen-g15",
+        "zen-g15-r7",
+        "zen-g15-r7-4070",
+        "zen",
+        "g15",
+        "r7",
+        "4070",
+        "32g"
+      ],
+      "model_code_detected": true,
+      "weights": {
+        "bm25": 0.8,
+        "vector": 0.2,
+        "model_code": 1.0
+      },
+      "filters": null,
+      "bm25_candidates": 30,
+      "vector_candidates": 30,
+      "results": [
+        {
+          "rank": 1,
+          "product_id": "P0012",
+          "name": "제니스 G15 게이밍 ZEN-G15 (R7/RTX 4070/32GB)",
+          "model_code": "ZEN-G15-R7-4070-32G",
+          "category": "게이밍노트북",
+          "price": 2780000,
+          "cpu": "AMD 라이젠7 8845HS",
+          "gpu": "NVIDIA RTX 4070",
+          "ram_gb": 32,
+          "rrf_score": 0.032787,
+          "bm25_rank": 1,
+          "vector_rank": 1,
+          "model_code_rank": 1
+        },
+        {
+          "rank": 2,
+          "product_id": "P0010",
+          "name": "제니스 G15 게이밍 ZEN-G15 (R7/RTX 4060/32GB)",
+          "model_code": "ZEN-G15-R7-4060-32G",
+          "category": "게이밍노트북",
+          "price": 2370000,
+          "cpu": "AMD 라이젠7 8845HS",
+          "gpu": "NVIDIA RTX 4060",
+          "ram_gb": 32,
+          "rrf_score": 0.015924,
+          "bm25_rank": 3,
+          "vector_rank": 2,
+          "model_code_rank": null
+        },
+        {
+          "rank": 3,
+          "product_id": "P0011",
+          "name": "제니스 G15 게이밍 ZEN-G15 (R7/RTX 4070/16GB)",
+          "model_code": "ZEN-G15-R7-4070-16G",
+          "category": "게이밍노트북",
+          "price": 2460000,
+          "cpu": "AMD 라이젠7 8845HS",
+          "gpu": "NVIDIA RTX 4070",
+          "ram_gb": 16,
+          "rrf_score": 0.015844,
+          "bm25_rank": 2,
+          "vector_rank": 8,
+          "model_code_rank": null
+        },
+        {
+          "rank": 4,
+          "product_id": "P0008",
+          "name": "제니스 G15 게이밍 ZEN-G15 (R7/RTX 4050/32GB)",
+          "model_code": "ZEN-G15-R7-4050-32G",
+          "category": "게이밍노트북",
+          "price": 2130000,
+          "cpu": "AMD 라이젠7 8845HS",
+          "gpu": "NVIDIA RTX 4050",
+          "ram_gb": 32,
+          "rrf_score": 0.015485,
+          "bm25_rank": 4,
+          "vector_rank": 7,
+          "model_code_rank": null
+        },
+        {
+          "rank": 5,
+          "product_id": "P0007",
+          "name": "제니스 G15 게이밍 ZEN-G15 (R7/RTX 4050/16GB)",
+          "model_code": "ZEN-G15-R7-4050-16G",
+          "category": "게이밍노트북",
+          "price": 1880000,
+          "cpu": "AMD 라이젠7 8845HS",
+          "gpu": "NVIDIA RTX 4050",
+          "ram_gb": 16,
+          "rrf_score": 0.015206,
+          "bm25_rank": 5,
+          "vector_rank": 9,
+          "model_code_rank": null
+        }
+      ]
+    },
+    "errors": null,
+    "timestamp": "2026-12-01T02:47:40.892277+00:00"
+  }
+}

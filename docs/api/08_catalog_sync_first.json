@@ -1,0 +1,26 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/v1/recommend/catalog/sync",
+    "body": null
+  },
+  "status_code": 200,
+  "response": {
+    "success": true,
+    "code": "SUCCESS",
+    "message": "카탈로그 동기화가 완료되었습니다.",
+    "data": {
+      "total_in_file": 1000,
+      "valid_products": 1000,
+      "invalid_rows": 0,
+      "duplicate_in_file": 0,
+      "skipped_existing": 0,
+      "inserted": 1000,
+      "batch_size": 100,
+      "batches": 10,
+      "elapsed_sec": 8.73
+    },
+    "errors": null,
+    "timestamp": "2026-12-01T02:47:36.369483+00:00"
+  }
+}

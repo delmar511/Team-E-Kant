@@ -1,0 +1,26 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/v1/chatbot/ask",
+    "body": {
+      "question": "해외 출장 가면 일비랑 숙박비는 얼마까지 나오나요?",
+      "department": "IT"
+    }
+  },
+  "status_code": 200,
+  "response": {
+    "success": true,
+    "code": "SUCCESS",
+    "message": "요청이 성공적으로 처리되었습니다.",
+    "data": {
+      "question": "해외 출장 가면 일비랑 숙박비는 얼마까지 나오나요?",
+      "department": "IT",
+      "answer": "제공된 사내 규정에서 질문에 대한 근거를 찾을 수 없습니다. 정확한 내용은 담당 부서에 문의해 주세요.",
+      "sources": [],
+      "retrieved_count": 0,
+      "cited_numbers": []
+    },
+    "errors": null,
+    "timestamp": "2026-12-01T02:47:26.465402+00:00"
+  }
+}

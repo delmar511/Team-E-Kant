@@ -1,0 +1,115 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/v1/recommend/personalized",
+    "body": {
+      "query": "지금 보던 제니스 G15 라인업에서 RTX 4070에 램 32GB 짜리로 추천해줘. 발열 덜한 거면 좋겠어",
+      "activity_log": {
+        "user_id": "U-1024",
+        "viewed_products": [
+          "ZEN-G15-R7-4060-16G",
+          "ZEN-G15-I7-4070-16G",
+          "AST-G15-R7-4070-32G"
+        ],
+        "search_keywords": [
+          "게이밍 노트북 발열",
+          "RTX 4070 노트북",
+          "라이젠7 게이밍"
+        ],
+        "cart_products": [
+          "ZEN-G15-R7-4060-16G"
+        ],
+        "purchased_products": [],
+        "review_notes": [
+          "팬 소음 큰 제품은 싫음",
+          "배그 프레임 안정적인지 중요"
+        ]
+      },
+      "max_price": 3000000,
+      "top_k": 3
+    }
+  },
+  "status_code": 200,
+  "response": {
+    "success": true,
+    "code": "SUCCESS",
+    "message": "요청이 성공적으로 처리되었습니다.",
+    "data": {
+      "user_id": "U-1024",
+      "rewritten": {
+        "keyword_query": "ZEN-G15 R7 4070 32GB",
+        "semantic_query": "제니스 G15 라인업에서 RTX 4070과 램 32GB를 갖추고, 발열과 팬 소음이 적으면서 배그 프레임이 안정적인 게이밍 노트북을 찾고 있습니다.",
+        "category": "게이밍노트북",
+        "max_price": null,
+        "required_cpu": "R7",
+        "required_gpu": "4070",
+        "min_ram_gb": 32,
+        "preferred_base_model": "ZEN-G15",
+        "intent_summary": "제니스 G15 중 RTX 4070, 램 32GB 구성의 발열과 소음이 적고 배그 성능이 안정적인 게이밍 노트북을 추천받고 싶어 합니다."
+      },
+      "applied_filters": {
+        "$and": [
+          {
+            "category": {
+              "$eq": "게이밍노트북"
+            }
+          },
+          {
+            "price": {
+              "$lte": 3000000
+            }
+          }
+        ]
+      },
+      "activity_summary": "최근 조회: 제니스 G15 게이밍 ZEN-G15 (R7/RTX 4060/16GB) [ZEN-G15-R7-4060-16G, 2,150,000원]; 제니스 G15 게이밍 ZEN-G15 (I7/RTX 4070/16GB) [ZEN-G15-I7-4070-16G, 2,620,000원]; 아스트라 G15 게이밍 AST-G15 (R7/RTX 4070/32GB) [AST-G15-R7-4070-32G, 2,710,000원]\n장바구니: 제니스 G15 게이밍 ZEN-G15 (R7/RTX 4060/16GB) [ZEN-G15-R7-4060-16G, 2,150,000원]\n검색어: 게이밍 노트북 발열, RTX 4070 노트북, 라이젠7 게이밍\n리뷰 활동: 팬 소음 큰 제품은 싫음 / 배그 프레임 안정적인지 중요",
+      "candidate_count": 34,
+      "stage1_order": [
+        "ZEN-G15-R7-4070-32G",
+        "ZEN-G15-R7-4070-16G",
+        "ZEN-G15-I7-4070-32G",
+        "ZEN-G15-R7-4060-32G",
+        "ZEN-G15-R7-4050-32G"
+      ],
+      "recommendations": [
+        {
+          "rank": 1,
+          "product_id": "P0012",
+          "name": "제니스 G15 게이밍 ZEN-G15 (R7/RTX 4070/32GB)",
+          "model_code": "ZEN-G15-R7-4070-32G",
+          "category": "게이밍노트북",
+          "price": 2780000,
+          "one_line_spec": "라이젠7 8845HS / RTX 4070 / 32GB / 1024GB / 15.6\" / 2.35kg",
+          "reason": "최근 조회한 ZEN-G15 R7/RTX 4060/16GB와 장바구니 모델의 상위 구성에 해당하며, 요청한 R7·RTX 4070·32GB를 모두 충족합니다. 리뷰에서 배그 옵션 높음에서도 프레임이 안정적이라고 확인되지만, 발열이나 팬 소음에 대한 구체적인 평가는 없습니다.",
+          "spec_match_score": 1.0,
+          "rrf_score": 0.032734
+        },
+        {
+          "rank": 2,
+          "product_id": "P0924",
+          "name": "제니스 G15 게이밍 ZEN-G15V3 (R7/RTX 4070/32GB)",
+          "model_code": "ZEN-G15V3-R7-4070-32G",
+          "category": "게이밍노트북",
+          "price": 2480000,
+          "one_line_spec": "라이젠7 8845HS / RTX 4070 / 32GB / 1024GB / 15.6\" / 2.35kg",
+          "reason": "검색어 ‘RTX 4070 노트북’과 ‘라이젠7 게이밍’에 맞는 구성이고, 배그 프레임 안정성을 중요하게 본다는 리뷰 활동에도 부합합니다. 리뷰에서 배그 옵션 높음의 프레임 안정성이 언급됐지만, 발열·소음 정보는 확인되지 않습니다.",
+          "spec_match_score": 0.75,
+          "rrf_score": 0.013431
+        },
+        {
+          "rank": 3,
+          "product_id": "P0468",
+          "name": "제니스 G15 게이밍 ZEN-G15V2 (R7/RTX 4070/32GB)",
+          "model_code": "ZEN-G15V2-R7-4070-32G",
+          "category": "게이밍노트북",
+          "price": 2660000,
+          "one_line_spec": "라이젠7 8845HS / RTX 4070 / 32GB / 1024GB / 15.6\" / 2.35kg",
+          "reason": "요청한 R7·RTX 4070·32GB 구성으로, 리뷰 활동에서 중요하게 본 배그 성능과 관련해 옵션 높음에서도 프레임이 안정적이라는 리뷰가 있습니다. ‘가성비 게이밍 노트북’이라는 리뷰도 있으나 발열이나 팬 소음에 대한 직접적인 평가는 없습니다.",
+          "spec_match_score": 0.75,
+          "rrf_score": 0.012866
+        }
+      ]
+    },
+    "errors": null,
+    "timestamp": "2026-12-01T02:47:49.512930+00:00"
+  }
+}

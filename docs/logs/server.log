@@ -1,0 +1,813 @@
+INFO:     Started server process [57584]
+INFO:     Waiting for application startup.
+2026-12-01 11:47:13 | INFO    | lifespan | ======================================================================
+2026-12-01 11:47:13 | INFO    | lifespan | Enterprise RAG Platform 시작
+2026-12-01 11:47:13 | INFO    | lifespan | LLM: provider=openai model=gpt-6-luna reasoning_effort=low
+2026-12-01 11:47:13 | INFO    | lifespan | Embedding: provider=openai model=text-embedding-3-small
+2026-12-01 11:47:13 | INFO    | lifespan | VectorStore: backend=pgvector db=postgresql://rag:***@localhost:5435/rag
+2026-12-01 11:47:13 | INFO    | src.bootstrap.sample_data | 샘플 데이터 점검 완료: 총 14개 파일, 신규 생성 14개 ['policies/HR-001.md', 'policies/HR-002.md', 'policies/FIN-001.md', 'policies/FIN-002.md', 'policies/IT-001.md', 'policies/GA-001.md', 'policies/HR-003.md', 'policies/HR-004.md', 'policies/FIN-003.md', 'policies/FIN-004.md', 'policies/IT-002.md', 'policies/GA-002.md', 'korean_products.json', 'golden_qa.json']
+2026-12-01 11:47:14 | INFO    | lifespan | DB 연결 확인: PostgreSQL 16.16 (Debian 16.16-1.pgdg12+1) on x86_64-pc-linux-gnu
+2026-12-01 11:47:16 | INFO    | shared.core.vector_store | VectorStore 준비: backend=pgvector collection=policy_documents
+2026-12-01 11:47:16 | INFO    | lifespan | 컬렉션 준비 완료: policy_documents (저장된 벡터 0건)
+2026-12-01 11:47:16 | INFO    | shared.core.vector_store | VectorStore 준비: backend=pgvector collection=korean_products
+2026-12-01 11:47:16 | INFO    | lifespan | 컬렉션 준비 완료: korean_products (저장된 벡터 0건)
+2026-12-01 11:47:16 | INFO    | lifespan | lifespan 초기화 완료 (2.98s)
+2026-12-01 11:47:16 | INFO    | lifespan | ======================================================================
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8010 (Press CTRL+C to quit)
+2026-12-01 11:47:20 | WARNING | shared.exceptions | [VALIDATION_ERROR] POST /v1/chatbot/ask -> 3 field error(s): ['body.question', 'body.department', 'body.top_k']
+INFO:     127.0.0.1:53657 - "POST /v1/chatbot/ask HTTP/1.1" 422 Unprocessable Entity
+2026-12-01 11:47:20 | INFO    | src.chatbot.service | [preview] docs=1 small(300)=7 chunks, large(1000)=2 chunks
+INFO:     127.0.0.1:53657 - "POST /v1/chatbot/chunks/preview HTTP/1.1" 200 OK
+2026-12-01 11:47:21 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:47:21 | INFO    | src.chatbot.indexer | [index] FIN-001 strategy=small total=7 indexed=7 skipped=0 deleted=0
+2026-12-01 11:47:21 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:47:21 | INFO    | src.chatbot.indexer | [index] FIN-002 strategy=small total=4 indexed=4 skipped=0 deleted=0
+2026-12-01 11:47:22 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:47:22 | INFO    | src.chatbot.indexer | [index] FIN-003 strategy=small total=5 indexed=5 skipped=0 deleted=0
+2026-12-01 11:47:22 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:47:22 | INFO    | src.chatbot.indexer | [index] FIN-004 strategy=small total=3 indexed=3 skipped=0 deleted=0
+2026-12-01 11:47:22 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:47:22 | INFO    | src.chatbot.indexer | [index] GA-001 strategy=small total=5 indexed=5 skipped=0 deleted=0
+2026-12-01 11:47:22 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:47:22 | INFO    | src.chatbot.indexer | [index] GA-002 strategy=small total=3 indexed=3 skipped=0 deleted=0
+2026-12-01 11:47:23 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:47:23 | INFO    | src.chatbot.indexer | [index] HR-001 strategy=small total=8 indexed=8 skipped=0 deleted=0
+2026-12-01 11:47:23 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:47:23 | INFO    | src.chatbot.indexer | [index] HR-002 strategy=small total=5 indexed=5 skipped=0 deleted=0
+2026-12-01 11:47:23 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:47:23 | INFO    | src.chatbot.indexer | [index] HR-003 strategy=small total=5 indexed=5 skipped=0 deleted=0
+2026-12-01 11:47:23 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:47:23 | INFO    | src.chatbot.indexer | [index] HR-004 strategy=small total=5 indexed=5 skipped=0 deleted=0
+2026-12-01 11:47:23 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:47:24 | INFO    | src.chatbot.indexer | [index] IT-001 strategy=small total=7 indexed=7 skipped=0 deleted=0
+2026-12-01 11:47:24 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:47:24 | INFO    | src.chatbot.indexer | [index] IT-002 strategy=small total=4 indexed=4 skipped=0 deleted=0
+2026-12-01 11:47:24 | INFO    | src.chatbot.indexer | [index] 완료: docs=12 total=61 indexed=61 skipped=0 deleted=0
+INFO:     127.0.0.1:53657 - "POST /v1/chatbot/documents/index HTTP/1.1" 200 OK
+2026-12-01 11:47:24 | INFO    | src.chatbot.indexer | [index] FIN-001 strategy=small total=7 indexed=0 skipped=7 deleted=0
+2026-12-01 11:47:24 | INFO    | src.chatbot.indexer | [index] FIN-002 strategy=small total=4 indexed=0 skipped=4 deleted=0
+2026-12-01 11:47:24 | INFO    | src.chatbot.indexer | [index] FIN-003 strategy=small total=5 indexed=0 skipped=5 deleted=0
+2026-12-01 11:47:24 | INFO    | src.chatbot.indexer | [index] FIN-004 strategy=small total=3 indexed=0 skipped=3 deleted=0
+2026-12-01 11:47:24 | INFO    | src.chatbot.indexer | [index] GA-001 strategy=small total=5 indexed=0 skipped=5 deleted=0
+2026-12-01 11:47:24 | INFO    | src.chatbot.indexer | [index] GA-002 strategy=small total=3 indexed=0 skipped=3 deleted=0
+2026-12-01 11:47:24 | INFO    | src.chatbot.indexer | [index] HR-001 strategy=small total=8 indexed=0 skipped=8 deleted=0
+2026-12-01 11:47:24 | INFO    | src.chatbot.indexer | [index] HR-002 strategy=small total=5 indexed=0 skipped=5 deleted=0
+2026-12-01 11:47:24 | INFO    | src.chatbot.indexer | [index] HR-003 strategy=small total=5 indexed=0 skipped=5 deleted=0
+2026-12-01 11:47:24 | INFO    | src.chatbot.indexer | [index] HR-004 strategy=small total=5 indexed=0 skipped=5 deleted=0
+2026-12-01 11:47:24 | INFO    | src.chatbot.indexer | [index] IT-001 strategy=small total=7 indexed=0 skipped=7 deleted=0
+2026-12-01 11:47:24 | INFO    | src.chatbot.indexer | [index] IT-002 strategy=small total=4 indexed=0 skipped=4 deleted=0
+2026-12-01 11:47:24 | INFO    | src.chatbot.indexer | [index] 완료: docs=12 total=61 indexed=0 skipped=61 deleted=0
+INFO:     127.0.0.1:53657 - "POST /v1/chatbot/documents/index HTTP/1.1" 200 OK
+2026-12-01 11:47:24 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:47:24 | INFO    | src.chatbot.retriever | [retrieve] dept=FINANCE k=4 threshold=0.30 -> 4 hit(s) [('FIN-001', 1, 0.551), ('FIN-001', 6, 0.522), ('FIN-001', 2, 0.504), ('FIN-001', 5, 0.458)]
+2026-12-01 11:47:26 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:47:26 | INFO    | src.chatbot.generator | [generate] cited=[1, 3] (LLM 보고=[1, 3], 검색=4건)
+INFO:     127.0.0.1:53657 - "POST /v1/chatbot/ask HTTP/1.1" 200 OK
+2026-12-01 11:47:26 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:47:26 | WARNING | langchain_core.vectorstores.base | No relevant docs were retrieved using the relevance score threshold 0.3
+2026-12-01 11:47:26 | INFO    | src.chatbot.retriever | [retrieve] dept=IT k=4 threshold=0.30 -> 0 hit(s) []
+INFO:     127.0.0.1:53657 - "POST /v1/chatbot/ask HTTP/1.1" 200 OK
+2026-12-01 11:47:26 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:47:26 | INFO    | src.chatbot.retriever | [retrieve] dept=None k=4 threshold=0.30 -> 4 hit(s) [('GA-001', 1, 0.393), ('GA-001', 4, 0.36), ('IT-002', 3, 0.343), ('FIN-001', 2, 0.334)]
+2026-12-01 11:47:27 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:47:27 | INFO    | src.chatbot.generator | [generate] 근거 없음 -> 고정 문구 반환 (LLM cited=[])
+INFO:     127.0.0.1:53657 - "POST /v1/chatbot/ask HTTP/1.1" 200 OK
+2026-12-01 11:47:27 | INFO    | src.recommend.catalog | [catalog/sync] 파일 1000건, 유효 1000건, 기존 적재 0건 스킵, 신규 1000건
+2026-12-01 11:47:28 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:47:28 | INFO    | src.recommend.catalog | [catalog/sync] batch 1/10: 100건 적재 (누적 100/1000)
+2026-12-01 11:47:29 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:47:29 | INFO    | src.recommend.catalog | [catalog/sync] batch 2/10: 100건 적재 (누적 200/1000)
+2026-12-01 11:47:29 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:47:30 | INFO    | src.recommend.catalog | [catalog/sync] batch 3/10: 100건 적재 (누적 300/1000)
+2026-12-01 11:47:30 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:47:30 | INFO    | src.recommend.catalog | [catalog/sync] batch 4/10: 100건 적재 (누적 400/1000)
+2026-12-01 11:47:31 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:47:31 | INFO    | src.recommend.catalog | [catalog/sync] batch 5/10: 100건 적재 (누적 500/1000)
+2026-12-01 11:47:32 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:47:32 | INFO    | src.recommend.catalog | [catalog/sync] batch 6/10: 100건 적재 (누적 600/1000)
+2026-12-01 11:47:33 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:47:33 | INFO    | src.recommend.catalog | [catalog/sync] batch 7/10: 100건 적재 (누적 700/1000)
+2026-12-01 11:47:34 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:47:34 | INFO    | src.recommend.catalog | [catalog/sync] batch 8/10: 100건 적재 (누적 800/1000)
+2026-12-01 11:47:35 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:47:35 | INFO    | src.recommend.catalog | [catalog/sync] batch 9/10: 100건 적재 (누적 900/1000)
+2026-12-01 11:47:36 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:47:36 | INFO    | src.recommend.catalog | [catalog/sync] batch 10/10: 100건 적재 (누적 1000/1000)
+INFO:     127.0.0.1:53657 - "POST /v1/recommend/catalog/sync HTTP/1.1" 200 OK
+2026-12-01 11:47:36 | INFO    | src.recommend.catalog | [catalog/sync] 파일 1000건, 유효 1000건, 기존 적재 1000건 스킵, 신규 0건
+2026-12-01 11:47:36 | INFO    | src.recommend.catalog | [catalog/sync] 신규 상품 없음 - 1000건 전부 스킵
+INFO:     127.0.0.1:53657 - "POST /v1/recommend/catalog/sync HTTP/1.1" 200 OK
+2026-12-01 11:47:40 | INFO    | src.recommend.hybrid | [bm25] 색인 생성: 1000건
+2026-12-01 11:47:40 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:47:40 | INFO    | src.recommend.hybrid | [hybrid] q='ZEN-G15-R7-4070-32G' code=True w={'bm25': 0.8, 'vector': 0.2, 'model_code': 1.0} filter=None bm25=30 vec=30 top3=[('P0012', 0.03279, {'bm25': 1, 'vector': 1, 'model_code': 1}), ('P0010', 0.01592, {'bm25': 3, 'vector': 2}), ('P0011', 0.01584, {'bm25': 2, 'vector': 8})]
+INFO:     127.0.0.1:53657 - "POST /v1/recommend/search/hybrid HTTP/1.1" 200 OK
+2026-12-01 11:47:41 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:47:41 | INFO    | src.recommend.hybrid | [hybrid] q='ZEN-G15 라인업' code=True w={'bm25': 0.8, 'vector': 0.2, 'model_code': 1.0} filter=None bm25=30 vec=30 top3=[('P0003', 0.03263, {'bm25': 1, 'vector': 4, 'model_code': 1}), ('P0006', 0.03206, {'bm25': 2, 'vector': 6, 'model_code': 2}), ('P0004', 0.03151, {'bm25': 3, 'vector': 8, 'model_code': 3})]
+INFO:     127.0.0.1:53657 - "POST /v1/recommend/search/hybrid HTTP/1.1" 200 OK
+2026-12-01 11:47:41 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:47:41 | INFO    | src.recommend.hybrid | [hybrid] q='가벼운 사무용 노트북' code=False w={'bm25': 0.5, 'vector': 0.5} filter={'$and': [{'category': {'$eq': '노트북'}}, {'price': {'$lte': 1000000}}]} bm25=30 vec=30 top3=[('P0638', 0.01588, {'bm25': 2, 'vector': 4}), ('P0637', 0.01551, {'bm25': 3, 'vector': 6}), ('P0179', 0.01514, {'bm25': 12, 'vector': 1})]
+INFO:     127.0.0.1:53657 - "POST /v1/recommend/search/hybrid HTTP/1.1" 200 OK
+2026-12-01 11:47:44 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:47:44 | INFO    | src.recommend.personalized | [rewrite] keyword='ZEN-G15 R7 4070 32GB' | semantic='제니스 G15 라인업에서 RTX 4070과 램 32GB를 갖추고, 발열과 팬 소음이 적으면서 배그 프레임이 안정적인 게이밍 노트북을 찾고 있습니다.' | cpu=R7 gpu=4070 ram>=32 base=ZEN-G15 cat=게이밍노트북 budget=None
+2026-12-01 11:47:44 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:47:44 | INFO    | src.recommend.hybrid | [hybrid] q='ZEN-G15 R7 4070 32GB' code=True w={'bm25': 0.8, 'vector': 0.2, 'model_code': 1.0} filter={'$and': [{'category': {'$eq': '게이밍노트북'}}, {'price': {'$lte': 3000000}}]} bm25=24 vec=24 top3=[('P0012', 0.03273, {'bm25': 1, 'vector': 2, 'model_code': 1}), ('P0011', 0.03211, {'bm25': 2, 'vector': 5, 'model_code': 2}), ('P0006', 0.03151, {'bm25': 3, 'vector': 8, 'model_code': 3})]
+2026-12-01 11:47:44 | INFO    | src.recommend.personalized | [rerank-1] [('ZEN-G15-R7-4070-32G', 1.0), ('ZEN-G15-R7-4070-16G', 0.75), ('ZEN-G15-I7-4070-32G', 0.75), ('ZEN-G15-R7-4060-32G', 0.75), ('ZEN-G15-R7-4050-32G', 0.75)]
+2026-12-01 11:47:49 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:47:49 | INFO    | src.recommend.personalized | [rerank-2] 최종 ['ZEN-G15-R7-4070-32G', 'ZEN-G15V3-R7-4070-32G', 'ZEN-G15V2-R7-4070-32G']
+INFO:     127.0.0.1:53657 - "POST /v1/recommend/personalized HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /v1/evaluations/dataset HTTP/1.1" 200 OK
+2026-12-01 11:47:49 | INFO    | src.evaluation.service | [eval] mode=vector_only 문항 22개 수집 시작
+2026-12-01 11:47:49 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:47:49 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:47:49 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:47:49 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:47:49 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:47:49 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:47:50 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:47:50 | INFO    | src.chatbot.generator | [generate] cited=[1] (LLM 보고=[1], 검색=3건)
+2026-12-01 11:47:50 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:47:50 | INFO    | src.chatbot.generator | [generate] cited=[2] (LLM 보고=[2], 검색=3건)
+2026-12-01 11:47:50 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:47:50 | INFO    | src.chatbot.generator | [generate] cited=[1] (LLM 보고=[1], 검색=3건)
+2026-12-01 11:47:50 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:47:50 | INFO    | src.chatbot.generator | [generate] cited=[1] (LLM 보고=[1], 검색=3건)
+2026-12-01 11:47:51 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:47:51 | INFO    | src.chatbot.generator | [generate] cited=[3] (LLM 보고=[3], 검색=3건)
+2026-12-01 11:47:51 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:47:51 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:47:51 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:47:51 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:47:51 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:47:51 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:47:51 | INFO    | src.chatbot.generator | [generate] cited=[1] (LLM 보고=[1], 검색=3건)
+2026-12-01 11:47:51 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:47:52 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:47:52 | INFO    | src.chatbot.generator | [generate] cited=[1] (LLM 보고=[1], 검색=3건)
+2026-12-01 11:47:52 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:47:52 | INFO    | src.chatbot.generator | [generate] cited=[1] (LLM 보고=[1], 검색=3건)
+2026-12-01 11:47:52 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:47:52 | INFO    | src.chatbot.generator | [generate] cited=[1] (LLM 보고=[1], 검색=3건)
+2026-12-01 11:47:52 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:47:52 | INFO    | src.chatbot.generator | [generate] cited=[1] (LLM 보고=[1], 검색=3건)
+2026-12-01 11:47:52 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:47:52 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:47:52 | INFO    | src.chatbot.generator | [generate] cited=[2] (LLM 보고=[2], 검색=3건)
+2026-12-01 11:47:52 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:47:52 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:47:52 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:47:52 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:47:52 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:47:52 | INFO    | src.chatbot.generator | [generate] cited=[1, 2] (LLM 보고=[1, 2], 검색=3건)
+2026-12-01 11:47:52 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:47:53 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:47:53 | INFO    | src.chatbot.generator | [generate] 근거 없음 -> 고정 문구 반환 (LLM cited=[])
+2026-12-01 11:47:53 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:47:53 | INFO    | src.chatbot.generator | [generate] cited=[1] (LLM 보고=[1], 검색=3건)
+2026-12-01 11:47:53 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:47:53 | INFO    | src.chatbot.generator | [generate] cited=[1] (LLM 보고=[1], 검색=3건)
+2026-12-01 11:47:53 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:47:53 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:47:53 | INFO    | src.chatbot.generator | [generate] cited=[1, 2] (LLM 보고=[1, 2], 검색=3건)
+2026-12-01 11:47:53 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:47:53 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:47:53 | INFO    | src.chatbot.generator | [generate] cited=[1, 2, 3] (LLM 보고=[1, 2, 3], 검색=3건)
+2026-12-01 11:47:53 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:47:53 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:47:53 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:47:53 | INFO    | src.chatbot.generator | [generate] cited=[1] (LLM 보고=[1], 검색=3건)
+2026-12-01 11:47:54 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:47:54 | INFO    | src.chatbot.generator | [generate] cited=[1] (LLM 보고=[1], 검색=3건)
+2026-12-01 11:47:55 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:47:55 | INFO    | src.chatbot.generator | [generate] 근거 없음 -> 고정 문구 반환 (LLM cited=[])
+2026-12-01 11:47:55 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:47:55 | INFO    | src.chatbot.generator | [generate] cited=[1] (LLM 보고=[1], 검색=3건)
+2026-12-01 11:47:55 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:47:55 | INFO    | src.chatbot.generator | [generate] cited=[2] (LLM 보고=[2], 검색=3건)
+2026-12-01 11:47:55 | INFO    | src.evaluation.pipelines | [collect:vector_only] GQA-01 exact_keyword -> ['FIN-001_3_c3cbc3b3', 'FIN-001_1_5978f13c', 'FIN-001_2_4b64e62a']
+2026-12-01 11:47:55 | INFO    | src.evaluation.pipelines | [collect:vector_only] GQA-02 exact_keyword -> ['HR-001_5_55d428f1', 'HR-001_7_1b3b3431', 'HR-001_4_d9b7caeb']
+2026-12-01 11:47:55 | INFO    | src.evaluation.pipelines | [collect:vector_only] GQA-03 exact_keyword -> ['IT-001_5_b706651a', 'IT-002_1_e214ead5', 'GA-001_1_9e924176']
+2026-12-01 11:47:55 | INFO    | src.evaluation.pipelines | [collect:vector_only] GQA-04 exact_keyword -> ['IT-001_1_3be4dcf5', 'GA-002_1_5a038418', 'IT-001_6_2e925657']
+2026-12-01 11:47:55 | INFO    | src.evaluation.pipelines | [collect:vector_only] GQA-05 exact_keyword -> ['FIN-001_3_c3cbc3b3', 'FIN-001_2_4b64e62a', 'FIN-001_1_5978f13c']
+2026-12-01 11:47:55 | INFO    | src.evaluation.pipelines | [collect:vector_only] GQA-06 exact_keyword -> ['HR-002_3_d5b8957d', 'HR-004_4_3556a66a', 'FIN-001_4_e6e7bf4e']
+2026-12-01 11:47:55 | INFO    | src.evaluation.pipelines | [collect:vector_only] GQA-07 single_hop -> ['FIN-004_2_7b859d2e', 'HR-001_3_18b73d9c', 'HR-001_7_1b3b3431']
+2026-12-01 11:47:55 | INFO    | src.evaluation.pipelines | [collect:vector_only] GQA-08 single_hop -> ['FIN-002_2_cdb668fc', 'FIN-002_3_ef5039e2', 'FIN-002_1_830fea02']
+2026-12-01 11:47:55 | INFO    | src.evaluation.pipelines | [collect:vector_only] GQA-09 single_hop -> ['IT-001_2_99a44da9', 'IT-001_0_16462a14', 'IT-001_4_a935ff9e']
+2026-12-01 11:47:55 | INFO    | src.evaluation.pipelines | [collect:vector_only] GQA-10 single_hop -> ['HR-002_4_1708c3f3', 'HR-002_0_6ca7966d', 'HR-004_1_5ab23437']
+2026-12-01 11:47:55 | INFO    | src.evaluation.pipelines | [collect:vector_only] GQA-11 single_hop -> ['GA-001_0_d6e00711', 'FIN-001_2_4b64e62a', 'FIN-003_3_6c913ba3']
+2026-12-01 11:47:55 | INFO    | src.evaluation.pipelines | [collect:vector_only] GQA-12 multi_hop -> ['FIN-001_4_e6e7bf4e', 'HR-001_6_272e1879', 'HR-003_1_40bd8984']
+2026-12-01 11:47:55 | INFO    | src.evaluation.pipelines | [collect:vector_only] GQA-13 multi_hop -> ['IT-001_4_a935ff9e', 'IT-001_5_b706651a', 'IT-001_3_d99268d4']
+2026-12-01 11:47:55 | INFO    | src.evaluation.pipelines | [collect:vector_only] GQA-14 multi_hop -> ['HR-002_2_60f53a1f', 'HR-002_3_d5b8957d', 'HR-002_0_6ca7966d']
+2026-12-01 11:47:55 | INFO    | src.evaluation.pipelines | [collect:vector_only] GQA-15 multi_hop -> ['FIN-001_1_5978f13c', 'FIN-001_2_4b64e62a', 'FIN-001_6_f85c3d5a']
+2026-12-01 11:47:55 | INFO    | src.evaluation.pipelines | [collect:vector_only] GQA-16 exact_keyword -> ['HR-003_2_0d55e687', 'HR-003_1_40bd8984', 'HR-002_2_60f53a1f']
+2026-12-01 11:47:55 | INFO    | src.evaluation.pipelines | [collect:vector_only] GQA-17 exact_keyword -> ['FIN-003_1_dcae876b', 'FIN-003_2_d0987e1c', 'FIN-003_4_98b424fa']
+2026-12-01 11:47:55 | INFO    | src.evaluation.pipelines | [collect:vector_only] GQA-18 exact_keyword -> ['IT-002_1_e214ead5', 'IT-001_5_b706651a', 'FIN-003_2_d0987e1c']
+2026-12-01 11:47:55 | INFO    | src.evaluation.pipelines | [collect:vector_only] GQA-19 exact_keyword -> ['GA-002_1_5a038418', 'GA-002_0_708d77e4', 'FIN-001_0_c233f1eb']
+2026-12-01 11:47:55 | INFO    | src.evaluation.pipelines | [collect:vector_only] GQA-20 single_hop -> ['FIN-004_1_aa65d419', 'FIN-001_0_c233f1eb', 'FIN-004_0_82529863']
+2026-12-01 11:47:55 | INFO    | src.evaluation.pipelines | [collect:vector_only] GQA-21 multi_hop -> ['HR-004_2_168da75e', 'HR-004_3_53aef845', 'FIN-001_6_f85c3d5a']
+2026-12-01 11:47:55 | INFO    | src.evaluation.pipelines | [collect:vector_only] GQA-22 multi_hop -> ['IT-001_4_a935ff9e', 'IT-001_3_d99268d4', 'IT-002_2_77eaf1f5']
+2026-12-01 11:47:55 | INFO    | src.evaluation.ragas_runner | [ragas] 호환성 stub 패치 적용: ['langchain_community.chat_models.vertexai.ChatVertexAI']
+2026-12-01 11:47:57 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:47:57 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:47:57 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:47:57 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:47:58 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:47:58 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:47:58 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:47:58 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:47:58 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:47:58 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:47:58 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:47:58 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:47:58 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:47:58 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:47:58 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:47:58 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:47:59 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:47:59 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:47:59 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:47:59 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:47:59 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:47:59 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:47:59 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:00 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:00 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:00 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:00 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:00 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:00 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:00 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:00 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:01 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:01 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:01 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:01 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:01 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:01 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:02 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:02 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:02 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:02 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:02 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:02 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:02 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:02 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:02 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:02 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:03 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:03 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:03 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:03 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:03 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:03 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:04 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:04 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:04 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:04 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:04 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:04 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:04 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:05 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:05 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:05 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:05 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:05 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:05 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:05 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:06 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:06 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:06 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:06 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:06 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:06 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:07 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:07 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:07 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:07 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:07 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:07 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:07 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:07 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:07 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:07 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:08 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:08 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:08 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:08 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:08 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:08 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:09 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:09 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:09 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:09 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:09 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:09 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:09 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:09 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:09 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:10 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:10 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:10 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:10 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:10 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:10 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:10 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:10 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:10 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:10 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:10 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:11 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:11 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:11 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:11 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:11 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:12 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:12 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:12 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:12 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:12 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:12 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:12 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:12 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:12 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:13 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:13 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:13 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:13 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:13 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:13 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:13 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:13 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:14 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:14 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:14 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:14 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:14 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:14 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:14 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:14 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:15 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:15 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:15 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:15 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:15 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:15 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:15 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:16 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:16 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:16 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:16 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:16 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:16 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:17 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:17 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:17 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:17 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:17 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:17 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:17 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:17 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:17 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:18 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:18 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:18 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:18 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:18 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:18 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:19 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:19 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:19 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:19 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:19 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:19 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:19 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:19 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:20 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:20 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:20 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:20 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:20 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:20 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:20 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:20 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:20 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:20 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:21 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:21 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:21 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:22 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:22 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:22 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:22 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:22 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:22 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:22 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:22 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:22 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:22 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:23 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:23 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:23 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:23 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:23 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:24 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:24 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:24 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:24 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:24 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:24 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:24 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:24 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:25 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:25 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:25 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:25 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:25 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:25 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:26 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:26 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:26 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:26 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:26 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:26 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:26 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:26 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:26 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:26 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:26 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:26 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:27 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:27 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:27 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:28 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:28 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:28 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:29 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:29 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:29 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:29 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:29 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:29 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:30 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:30 | INFO    | src.evaluation.ragas_runner | [ragas] 22 samples 평가 완료, NaN={'context_precision': 0, 'context_recall': 0, 'faithfulness': 0, 'answer_relevancy': 0}
+2026-12-01 11:48:30 | INFO    | src.evaluation.service | [eval] mode=vector_only 평균={'context_precision': 0.7917, 'context_recall': 0.9091, 'faithfulness': 0.9091, 'answer_relevancy': 0.6929} 진단={'RANKING_FAILURE': 5, 'PASS': 12, 'HALLUCINATION': 3, 'ANSWER_RELEVANCY_FAILURE': 4, 'RETRIEVAL_FAILURE': 3} (40.8s)
+INFO:     127.0.0.1:53657 - "POST /v1/evaluations/run HTTP/1.1" 200 OK
+2026-12-01 11:48:30 | INFO    | src.evaluation.service | [eval] mode=hybrid_rerank 문항 22개 수집 시작
+2026-12-01 11:48:30 | INFO    | src.evaluation.pipelines | [eval/bm25] 규정 청크 BM25 색인: 61건
+2026-12-01 11:48:30 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:30 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:30 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:30 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:30 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:30 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:31 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:31 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:31 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:31 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:31 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:32 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:32 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:32 | INFO    | src.chatbot.generator | [generate] cited=[1] (LLM 보고=[1], 검색=3건)
+2026-12-01 11:48:32 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:32 | INFO    | src.chatbot.generator | [generate] cited=[1] (LLM 보고=[1], 검색=3건)
+2026-12-01 11:48:32 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:32 | INFO    | src.chatbot.generator | [generate] cited=[1] (LLM 보고=[1], 검색=3건)
+2026-12-01 11:48:32 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:32 | INFO    | src.chatbot.generator | [generate] cited=[1] (LLM 보고=[1], 검색=3건)
+2026-12-01 11:48:33 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:33 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:33 | INFO    | src.chatbot.generator | [generate] cited=[1] (LLM 보고=[1], 검색=3건)
+2026-12-01 11:48:33 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:33 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:33 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:33 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:33 | INFO    | src.chatbot.generator | [generate] cited=[1] (LLM 보고=[1], 검색=3건)
+2026-12-01 11:48:33 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:33 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:33 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:33 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:34 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:34 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:34 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:34 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:34 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:34 | INFO    | src.chatbot.generator | [generate] cited=[1] (LLM 보고=[1], 검색=3건)
+2026-12-01 11:48:35 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:35 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:35 | INFO    | src.chatbot.generator | [generate] cited=[1] (LLM 보고=[1], 검색=3건)
+2026-12-01 11:48:35 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:35 | INFO    | src.chatbot.generator | [generate] cited=[1] (LLM 보고=[1], 검색=3건)
+2026-12-01 11:48:35 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:35 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:35 | INFO    | src.chatbot.generator | [generate] cited=[1] (LLM 보고=[1], 검색=3건)
+2026-12-01 11:48:35 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:35 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:35 | INFO    | src.chatbot.generator | [generate] cited=[1, 2] (LLM 보고=[1, 2], 검색=3건)
+2026-12-01 11:48:35 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:35 | INFO    | src.chatbot.generator | [generate] cited=[1] (LLM 보고=[1], 검색=3건)
+2026-12-01 11:48:35 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:35 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:35 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:36 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:36 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:36 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:36 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:36 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:36 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:37 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:37 | INFO    | src.chatbot.generator | [generate] cited=[1, 2, 3] (LLM 보고=[1, 2, 3], 검색=3건)
+2026-12-01 11:48:37 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:37 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:37 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:37 | INFO    | src.chatbot.generator | [generate] cited=[1] (LLM 보고=[1], 검색=3건)
+2026-12-01 11:48:37 | INFO    | src.chatbot.generator | [generate] cited=[1] (LLM 보고=[1], 검색=3건)
+2026-12-01 11:48:37 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:37 | INFO    | src.chatbot.generator | [generate] cited=[1, 2] (LLM 보고=[1, 2], 검색=3건)
+2026-12-01 11:48:37 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:37 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:37 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:37 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:37 | INFO    | src.chatbot.generator | [generate] cited=[1, 2, 3] (LLM 보고=[1, 2, 3], 검색=3건)
+2026-12-01 11:48:38 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:38 | INFO    | src.chatbot.generator | [generate] cited=[1] (LLM 보고=[1], 검색=3건)
+2026-12-01 11:48:38 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:38 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:39 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:39 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:39 | INFO    | src.chatbot.generator | [generate] cited=[1] (LLM 보고=[1], 검색=3건)
+2026-12-01 11:48:39 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:40 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:40 | INFO    | src.chatbot.generator | [generate] cited=[1, 2] (LLM 보고=[1, 2], 검색=3건)
+2026-12-01 11:48:40 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:40 | INFO    | src.chatbot.generator | [generate] cited=[1] (LLM 보고=[1], 검색=3건)
+2026-12-01 11:48:42 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:42 | INFO    | src.chatbot.generator | [generate] cited=[1, 2] (LLM 보고=[1, 2], 검색=3건)
+2026-12-01 11:48:42 | INFO    | src.evaluation.pipelines | [collect:hybrid_rerank] GQA-01 exact_keyword -> ['FIN-001_2_4b64e62a', 'FIN-001_1_5978f13c', 'FIN-001_3_c3cbc3b3']
+2026-12-01 11:48:42 | INFO    | src.evaluation.pipelines | [collect:hybrid_rerank] GQA-02 exact_keyword -> ['HR-001_5_55d428f1', 'HR-001_4_d9b7caeb', 'HR-001_3_18b73d9c']
+2026-12-01 11:48:42 | INFO    | src.evaluation.pipelines | [collect:hybrid_rerank] GQA-03 exact_keyword -> ['IT-001_5_b706651a', 'IT-001_1_3be4dcf5', 'GA-001_1_9e924176']
+2026-12-01 11:48:42 | INFO    | src.evaluation.pipelines | [collect:hybrid_rerank] GQA-04 exact_keyword -> ['IT-001_1_3be4dcf5', 'IT-001_6_2e925657', 'IT-001_5_b706651a']
+2026-12-01 11:48:42 | INFO    | src.evaluation.pipelines | [collect:hybrid_rerank] GQA-05 exact_keyword -> ['FIN-001_2_4b64e62a', 'FIN-001_1_5978f13c', 'FIN-001_3_c3cbc3b3']
+2026-12-01 11:48:42 | INFO    | src.evaluation.pipelines | [collect:hybrid_rerank] GQA-06 exact_keyword -> ['HR-002_3_d5b8957d', 'HR-004_4_3556a66a', 'HR-001_2_6357cb56']
+2026-12-01 11:48:42 | INFO    | src.evaluation.pipelines | [collect:hybrid_rerank] GQA-07 single_hop -> ['HR-001_3_18b73d9c', 'FIN-004_2_7b859d2e', 'FIN-002_1_830fea02']
+2026-12-01 11:48:42 | INFO    | src.evaluation.pipelines | [collect:hybrid_rerank] GQA-08 single_hop -> ['FIN-002_2_cdb668fc', 'FIN-002_0_247c8fa7', 'FIN-002_3_ef5039e2']
+2026-12-01 11:48:42 | INFO    | src.evaluation.pipelines | [collect:hybrid_rerank] GQA-09 single_hop -> ['IT-001_2_99a44da9', 'IT-002_2_77eaf1f5', 'IT-001_3_d99268d4']
+2026-12-01 11:48:42 | INFO    | src.evaluation.pipelines | [collect:hybrid_rerank] GQA-10 single_hop -> ['HR-002_4_1708c3f3', 'HR-002_0_6ca7966d', 'HR-004_1_5ab23437']
+2026-12-01 11:48:42 | INFO    | src.evaluation.pipelines | [collect:hybrid_rerank] GQA-11 single_hop -> ['GA-001_0_d6e00711', 'GA-002_2_84be9d00', 'GA-001_1_9e924176']
+2026-12-01 11:48:42 | INFO    | src.evaluation.pipelines | [collect:hybrid_rerank] GQA-12 multi_hop -> ['HR-001_6_272e1879', 'FIN-001_4_e6e7bf4e', 'HR-003_3_8ca59f3e']
+2026-12-01 11:48:42 | INFO    | src.evaluation.pipelines | [collect:hybrid_rerank] GQA-13 multi_hop -> ['IT-001_4_a935ff9e', 'IT-001_5_b706651a', 'GA-001_3_83363b88']
+2026-12-01 11:48:42 | INFO    | src.evaluation.pipelines | [collect:hybrid_rerank] GQA-14 multi_hop -> ['HR-002_2_60f53a1f', 'HR-002_3_d5b8957d', 'HR-002_0_6ca7966d']
+2026-12-01 11:48:42 | INFO    | src.evaluation.pipelines | [collect:hybrid_rerank] GQA-15 multi_hop -> ['FIN-001_1_5978f13c', 'FIN-001_2_4b64e62a', 'FIN-001_6_f85c3d5a']
+2026-12-01 11:48:42 | INFO    | src.evaluation.pipelines | [collect:hybrid_rerank] GQA-16 exact_keyword -> ['HR-003_2_0d55e687', 'HR-003_1_40bd8984', 'HR-003_3_8ca59f3e']
+2026-12-01 11:48:42 | INFO    | src.evaluation.pipelines | [collect:hybrid_rerank] GQA-17 exact_keyword -> ['FIN-003_1_dcae876b', 'FIN-003_2_d0987e1c', 'FIN-003_4_98b424fa']
+2026-12-01 11:48:42 | INFO    | src.evaluation.pipelines | [collect:hybrid_rerank] GQA-18 exact_keyword -> ['IT-002_1_e214ead5', 'IT-002_0_bf560ffd', 'IT-001_5_b706651a']
+2026-12-01 11:48:42 | INFO    | src.evaluation.pipelines | [collect:hybrid_rerank] GQA-19 exact_keyword -> ['GA-002_1_5a038418', 'GA-002_0_708d77e4', 'GA-002_2_84be9d00']
+2026-12-01 11:48:42 | INFO    | src.evaluation.pipelines | [collect:hybrid_rerank] GQA-20 single_hop -> ['FIN-004_1_aa65d419', 'FIN-004_0_82529863', 'FIN-004_2_7b859d2e']
+2026-12-01 11:48:42 | INFO    | src.evaluation.pipelines | [collect:hybrid_rerank] GQA-21 multi_hop -> ['HR-004_3_53aef845', 'FIN-001_1_5978f13c', 'HR-004_2_168da75e']
+2026-12-01 11:48:42 | INFO    | src.evaluation.pipelines | [collect:hybrid_rerank] GQA-22 multi_hop -> ['IT-002_3_0033c4ca', 'GA-001_3_83363b88', 'IT-001_3_d99268d4']
+2026-12-01 11:48:43 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:43 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:43 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:43 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:43 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:43 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:43 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:43 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:44 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:44 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:44 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:44 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:44 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:44 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:44 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:44 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:44 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:45 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:45 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:45 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:46 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:46 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:46 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:46 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:46 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:46 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:46 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:46 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:46 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:46 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:47 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:47 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:47 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:47 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:47 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:47 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:47 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:48 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:48 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:48 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:48 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:48 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:48 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:48 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:48 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:48 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:49 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:49 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:49 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:49 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:49 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:49 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:49 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:50 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:50 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:50 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:50 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:50 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:50 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:50 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:50 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:51 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:51 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:51 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:51 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:52 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:52 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:52 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:52 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:52 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:52 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:52 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:52 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:52 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:52 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:53 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:53 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:53 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:53 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:53 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:53 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:53 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:53 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:53 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:53 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:53 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:54 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:54 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:55 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:55 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:55 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:55 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:55 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:55 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:55 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:55 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:55 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:55 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:56 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:56 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:56 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:56 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:56 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:56 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:56 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:57 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:57 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:57 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:57 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:57 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:57 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:57 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:57 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:57 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:57 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:58 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:58 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:58 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:58 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:58 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:58 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:58 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:58 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:59 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:59 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:48:59 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:59 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:59 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:59 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:48:59 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:00 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:00 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:00 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:00 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:01 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:01 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:01 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:01 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:02 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:02 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:02 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:49:02 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:49:02 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:02 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:02 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:02 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:02 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:02 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:03 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:49:03 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:49:03 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:03 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:03 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:04 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:04 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:04 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:04 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:04 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:49:04 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:49:04 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:04 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:04 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:04 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:05 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:05 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:05 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:05 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:06 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:06 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:06 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:06 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:49:06 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:49:07 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:07 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:07 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:07 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:07 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:07 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:07 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:07 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:07 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:07 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:49:08 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:49:08 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:08 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:08 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:08 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:08 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:08 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:08 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:08 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:49:09 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:49:09 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:09 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:09 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:09 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:09 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:09 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:09 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:10 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:10 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:10 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:10 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:49:10 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:49:10 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:10 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:10 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:10 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:10 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:11 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:11 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:12 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:12 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:12 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:12 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:12 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:12 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:12 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:12 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:49:13 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:49:13 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:13 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:13 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:13 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:13 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:13 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:49:13 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:49:13 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:14 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:14 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:14 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:14 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:15 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:15 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:15 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:15 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:49:15 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-01 11:49:15 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:15 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:16 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:17 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:18 | INFO    | httpx2 | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 11:49:18 | INFO    | src.evaluation.ragas_runner | [ragas] 22 samples 평가 완료, NaN={'context_precision': 0, 'context_recall': 0, 'faithfulness': 0, 'answer_relevancy': 0}
+2026-12-01 11:49:18 | INFO    | src.evaluation.service | [eval] mode=hybrid_rerank 평균={'context_precision': 0.9697, 'context_recall': 0.9773, 'faithfulness': 0.9697, 'answer_relevancy': 0.7097} 진단={'PASS': 17, 'HALLUCINATION': 1, 'ANSWER_RELEVANCY_FAILURE': 3, 'RANKING_FAILURE': 1, 'RETRIEVAL_FAILURE': 1} (48.5s)
+INFO:     127.0.0.1:53657 - "POST /v1/evaluations/run HTTP/1.1" 200 OK
+2026-12-01 11:49:18 | INFO    | src.evaluation.service | [regression] delta={'context_precision': 0.178, 'context_recall': 0.0682, 'faithfulness': 0.0606, 'answer_relevancy': 0.0168} regressed=[] passed=True
+INFO:     127.0.0.1:53657 - "POST /v1/evaluations/regression HTTP/1.1" 200 OK

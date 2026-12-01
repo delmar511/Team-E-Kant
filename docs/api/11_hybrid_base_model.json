@@ -1,0 +1,114 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/v1/recommend/search/hybrid",
+    "body": {
+      "query": "ZEN-G15 라인업",
+      "top_k": 5
+    }
+  },
+  "status_code": 200,
+  "response": {
+    "success": true,
+    "code": "SUCCESS",
+    "message": "요청이 성공적으로 처리되었습니다.",
+    "data": {
+      "query": "ZEN-G15 라인업",
+      "query_tokens": [
+        "zen-g15",
+        "zeng15",
+        "zen",
+        "g15",
+        "라인업"
+      ],
+      "model_code_detected": true,
+      "weights": {
+        "bm25": 0.8,
+        "vector": 0.2,
+        "model_code": 1.0
+      },
+      "filters": null,
+      "bm25_candidates": 30,
+      "vector_candidates": 30,
+      "results": [
+        {
+          "rank": 1,
+          "product_id": "P0003",
+          "name": "제니스 G15 게이밍 ZEN-G15 (I7/RTX 4060/16GB)",
+          "model_code": "ZEN-G15-I7-4060-16G",
+          "category": "게이밍노트북",
+          "price": 2090000,
+          "cpu": "인텔 코어 i7-14700H",
+          "gpu": "NVIDIA RTX 4060",
+          "ram_gb": 16,
+          "rrf_score": 0.032633,
+          "bm25_rank": 1,
+          "vector_rank": 4,
+          "model_code_rank": 1
+        },
+        {
+          "rank": 2,
+          "product_id": "P0006",
+          "name": "제니스 G15 게이밍 ZEN-G15 (I7/RTX 4070/32GB)",
+          "model_code": "ZEN-G15-I7-4070-32G",
+          "category": "게이밍노트북",
+          "price": 2840000,
+          "cpu": "인텔 코어 i7-14700H",
+          "gpu": "NVIDIA RTX 4070",
+          "ram_gb": 32,
+          "rrf_score": 0.032063,
+          "bm25_rank": 2,
+          "vector_rank": 6,
+          "model_code_rank": 2
+        },
+        {
+          "rank": 3,
+          "product_id": "P0004",
+          "name": "제니스 G15 게이밍 ZEN-G15 (I7/RTX 4060/32GB)",
+          "model_code": "ZEN-G15-I7-4060-32G",
+          "category": "게이밍노트북",
+          "price": 2430000,
+          "cpu": "인텔 코어 i7-14700H",
+          "gpu": "NVIDIA RTX 4060",
+          "ram_gb": 32,
+          "rrf_score": 0.031513,
+          "bm25_rank": 3,
+          "vector_rank": 8,
+          "model_code_rank": 3
+        },
+        {
+          "rank": 4,
+          "product_id": "P0015",
+          "name": "제니스 G15 게이밍 ZEN-G15 (I9/RTX 4060/16GB)",
+          "model_code": "ZEN-G15-I9-4060-16G",
+          "category": "게이밍노트북",
+          "price": 2440000,
+          "cpu": "인텔 코어 i9-14900HX",
+          "gpu": "NVIDIA RTX 4060",
+          "ram_gb": 16,
+          "rrf_score": 0.030499,
+          "bm25_rank": 6,
+          "vector_rank": 2,
+          "model_code_rank": 6
+        },
+        {
+          "rank": 5,
+          "product_id": "P0018",
+          "name": "제니스 G15 게이밍 ZEN-G15 (I9/RTX 4070/32GB)",
+          "model_code": "ZEN-G15-I9-4070-32G",
+          "category": "게이밍노트북",
+          "price": 3080000,
+          "cpu": "인텔 코어 i9-14900HX",
+          "gpu": "NVIDIA RTX 4070",
+          "ram_gb": 32,
+          "rrf_score": 0.030478,
+          "bm25_rank": 4,
+          "vector_rank": 25,
+          "model_code_rank": 4
+        }
+      ]
+    },
+    "errors": null,
+    "timestamp": "2026-12-01T02:47:41.101090+00:00"
+  }
+}

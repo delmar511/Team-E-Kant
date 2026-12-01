@@ -1,0 +1,108 @@
+# -*- coding: utf-8 -*-
+"""Golden QA 평가셋 (사내 규정 코퍼스 기준).
+
+query_type:
+- exact_keyword : 규정 코드(EXP-305, LV-07 ...) 정확 일치가 핵심인 질의
+- single_hop    : 한 조항에서 답을 찾는 질의
+- multi_hop     : 둘 이상의 조항/문서를 결합해야 하는 질의
+"""
+
+GOLDEN_QA: list[dict] = [
+    # ---------------- exact_keyword ----------------
+    {"qa_id": "GQA-01", "query_type": "exact_keyword",
+     "question": "EXP-305 경비 코드의 지급 기준은 무엇인가요?",
+     "ground_truth": "EXP-305는 해외 출장 일비로 1일 미화 80달러를 정액 지급하며, 식비와 현지 교통비가 포함된다.",
+     "source_doc_ids": ["FIN-001"]},
+    {"qa_id": "GQA-02", "query_type": "exact_keyword",
+     "question": "LV-07 휴가는 며칠이 부여되고 언제까지 사용해야 하나요?",
+     "ground_truth": "LV-07은 리프레시 휴가로 근속 5년마다 유급 10일이 부여되며, 부여일로부터 1년 이내에 사용해야 한다.",
+     "source_doc_ids": ["HR-001"]},
+    {"qa_id": "GQA-03", "query_type": "exact_keyword",
+     "question": "INC-P3 등급 보안사고는 언제까지 보고해야 하나요?",
+     "ground_truth": "INC-P3(보통)는 악성메일 클릭, 비인가 소프트웨어 설치 등의 사고로 4시간 이내에 보고해야 한다.",
+     "source_doc_ids": ["IT-001"]},
+    {"qa_id": "GQA-04", "query_type": "exact_keyword",
+     "question": "SEC-L3 등급 문서를 외부에 공유하려면 어떤 조건이 필요한가요?",
+     "ground_truth": "SEC-L3(대외비) 문서를 외부에 공유하려면 본부장 승인과 암호화가 필수이며, 사내 메신저로 전송해서는 안 된다.",
+     "source_doc_ids": ["IT-001"]},
+    {"qa_id": "GQA-05", "query_type": "exact_keyword",
+     "question": "EXP-307 항목의 한도는 얼마인가요?",
+     "ground_truth": "EXP-307 고객 접대비는 1인당 100,000원 한도이며, 건당 500,000원을 초과하면 본부장 사전 승인이 필요하다.",
+     "source_doc_ids": ["FIN-001"]},
+    {"qa_id": "GQA-06", "query_type": "exact_keyword",
+     "question": "HR-F-033 서식은 무엇이고 언제까지 제출해야 하나요?",
+     "ground_truth": "HR-F-033은 인사평가 이의신청서로, 평가 결과 통보일로부터 7일 이내에 인사팀에 제출해야 한다.",
+     "source_doc_ids": ["HR-002"]},
+    # ---------------- single_hop ----------------
+    {"qa_id": "GQA-07", "query_type": "single_hop",
+     "question": "쓰지 못한 연차는 다음 해로 이월할 수 있나요?",
+     "ground_truth": "미사용 연차휴가는 다음 해 3월 31일까지 이월하여 사용할 수 있으며, 이월 한도는 5일이다.",
+     "source_doc_ids": ["HR-001"]},
+    {"qa_id": "GQA-08", "query_type": "single_hop",
+     "question": "법인카드를 잃어버리면 어떻게 해야 하나요?",
+     "ground_truth": "즉시 카드사에 사용 정지를 요청하고 24시간 이내에 재무팀에 신고해야 한다. 신고 지연으로 생긴 부정 사용 금액은 사용자가 부담할 수 있다.",
+     "source_doc_ids": ["FIN-002"]},
+    {"qa_id": "GQA-09", "query_type": "single_hop",
+     "question": "사내 비밀번호는 어떤 규칙으로 만들어야 하나요?",
+     "ground_truth": "비밀번호는 12자 이상으로 영문 대·소문자, 숫자, 특수문자 중 3종 이상을 조합해야 하며, 90일마다 변경하고 최근 5회 사용한 비밀번호는 재사용할 수 없다.",
+     "source_doc_ids": ["IT-001"]},
+    {"qa_id": "GQA-10", "query_type": "single_hop",
+     "question": "선임에서 책임으로 승진하려면 최소 몇 년이 필요한가요?",
+     "ground_truth": "선임에서 책임으로 승진하려면 최소 체류연수 4년이 필요하다.",
+     "source_doc_ids": ["HR-002"]},
+    {"qa_id": "GQA-11", "query_type": "single_hop",
+     "question": "회의실을 예약하고 늦게 가면 어떻게 되나요?",
+     "ground_truth": "회의실 예약 후 15분 이내에 입실하지 않으면 예약이 자동 취소된다.",
+     "source_doc_ids": ["GA-001"]},
+    # ---------------- multi_hop ----------------
+    {"qa_id": "GQA-12", "query_type": "multi_hop",
+     "question": "본인 결혼 시 받을 수 있는 경조휴가 일수와 경조금 액수는 각각 얼마인가요?",
+     "ground_truth": "본인 결혼 시 경조휴가는 5일이고, 경조금(EXP-410)은 1,000,000원이며 사유 발생일로부터 60일 이내에 신청해야 한다.",
+     "source_doc_ids": ["HR-001", "FIN-001"]},
+    {"qa_id": "GQA-13", "query_type": "multi_hop",
+     "question": "업무용 노트북을 분실하면 언제까지 어디에 신고해야 하고, 어떤 보안사고 등급이며, 변상은 어떻게 하나요?",
+     "ground_truth": "업무용 기기 분실은 1시간 이내에 보안팀(내선 7119)에 신고해야 하며 INC-P2(높음) 등급 보안사고에 해당한다. 분실한 자산은 잔존가액을 기준으로 변상한다.",
+     "source_doc_ids": ["IT-001", "GA-001"]},
+    {"qa_id": "GQA-14", "query_type": "multi_hop",
+     "question": "A 등급을 받은 직원의 성과급 지급률은 얼마이고, 평가 결과에 이의가 있으면 처리 기한은 어떻게 되나요?",
+     "ground_truth": "A 등급의 성과급 지급률은 150%이다. 이의가 있으면 결과 통보일로부터 7일 이내에 이의신청서(HR-F-033)를 제출하고, 인사팀은 접수일로부터 14일 이내에 재심의 결과를 통보한다.",
+     "source_doc_ids": ["HR-002"]},
+    {"qa_id": "GQA-15", "query_type": "multi_hop",
+     "question": "뉴욕으로 해외 출장을 갈 때 숙박비 한도, 일비, 선급금 신청 한도는 각각 얼마인가요?",
+     "ground_truth": "뉴욕 숙박비는 1박 미화 350달러, 일비(EXP-305)는 1일 미화 80달러이며, 선급금은 예상 경비의 80%까지 신청할 수 있다.",
+     "source_doc_ids": ["FIN-001"]},
+]
+
+GOLDEN_QA += [
+    # ---------------- exact_keyword (추가) ----------------
+    {"qa_id": "GQA-16", "query_type": "exact_keyword",
+     "question": "BEN-205는 얼마나 지급되나요?",
+     "ground_truth": "BEN-205 선택적 복지포인트는 연 1,500,000포인트가 지급되며, 근속 5년 이상이면 300,000포인트가 추가된다.",
+     "source_doc_ids": ["HR-003"]},
+    {"qa_id": "GQA-17", "query_type": "exact_keyword",
+     "question": "PUR-120의 결재 기준은 무엇인가요?",
+     "ground_truth": "PUR-120 일반 구매는 1,000,000원 초과 10,000,000원 이하 구매로, 본부장 결재를 받고 견적서 2부 이상을 비교해야 한다.",
+     "source_doc_ids": ["FIN-003"]},
+    {"qa_id": "GQA-18", "query_type": "exact_keyword",
+     "question": "SR-P2 요청은 언제까지 처리되나요?",
+     "ground_truth": "SR-P2(높음) 요청은 접수 후 2시간 이내에 착수하고 1영업일 이내에 해결해야 한다.",
+     "source_doc_ids": ["IT-002"]},
+    {"qa_id": "GQA-19", "query_type": "exact_keyword",
+     "question": "ZONE-C 출입 조건은 무엇인가요?",
+     "ground_truth": "ZONE-C 제한구역(서버실, 연구소)은 사전 승인된 인원만 출입할 수 있으며 출입 기록은 1년간 보관한다.",
+     "source_doc_ids": ["GA-002"]},
+    # ---------------- single_hop (추가) ----------------
+    {"qa_id": "GQA-20", "query_type": "single_hop",
+     "question": "다른 예산 과목으로 예산을 돌려 쓰려면 누구의 승인이 필요한가요?",
+     "ground_truth": "다른 예산 과목 간 전용은 재무팀장 협의 후 CFO 승인을 받아야 하며, 인건비(BGT-10)는 다른 과목으로 전용할 수 없다.",
+     "source_doc_ids": ["FIN-004"]},
+    # ---------------- multi_hop (추가) ----------------
+    {"qa_id": "GQA-21", "query_type": "multi_hop",
+     "question": "해외 연수 중 숙박비와 일비는 어떤 기준으로 지급되고, 연수 후 2년 안에 퇴직하면 어떻게 되나요?",
+     "ground_truth": "해외 연수 중 숙박비와 일비는 해외 출장 기준을 준용하여 숙박비 1박 미화 250달러(뉴욕·런던·도쿄 350달러), 일비 1일 미화 80달러가 적용된다. 연수 종료 후 2년 이내 퇴직하면 근무하지 않은 기간에 비례하여 연수 비용을 반환한다.",
+     "source_doc_ids": ["HR-004", "FIN-001"]},
+    {"qa_id": "GQA-22", "query_type": "multi_hop",
+     "question": "퇴사할 때 시스템 계정과 회사에서 받은 노트북은 각각 어떻게 처리되나요?",
+     "ground_truth": "퇴사자의 모든 계정은 최종 근무일 18시에 비활성화되고 30일 후 삭제된다. 노트북 등 자산은 최종 근무일까지 총무팀에 반납해야 하며 반납 확인서가 있어야 퇴직 정산이 진행된다.",
+     "source_doc_ids": ["IT-002", "GA-001"]},
+]

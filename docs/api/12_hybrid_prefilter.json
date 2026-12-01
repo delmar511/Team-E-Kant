@@ -1,0 +1,125 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/v1/recommend/search/hybrid",
+    "body": {
+      "query": "가벼운 사무용 노트북",
+      "category": "노트북",
+      "max_price": 1000000,
+      "top_k": 5
+    }
+  },
+  "status_code": 200,
+  "response": {
+    "success": true,
+    "code": "SUCCESS",
+    "message": "요청이 성공적으로 처리되었습니다.",
+    "data": {
+      "query": "가벼운 사무용 노트북",
+      "query_tokens": [
+        "사무",
+        "노트북"
+      ],
+      "model_code_detected": false,
+      "weights": {
+        "bm25": 0.5,
+        "vector": 0.5
+      },
+      "filters": {
+        "$and": [
+          {
+            "category": {
+              "$eq": "노트북"
+            }
+          },
+          {
+            "price": {
+              "$lte": 1000000
+            }
+          }
+        ]
+      },
+      "bm25_candidates": 30,
+      "vector_candidates": 30,
+      "results": [
+        {
+          "rank": 1,
+          "product_id": "P0638",
+          "name": "노바텍 A14 에어 NVT-A14V2 (U7/내장/8GB)",
+          "model_code": "NVT-A14V2-U7-IG-8G",
+          "category": "노트북",
+          "price": 920000,
+          "cpu": "인텔 코어 울트라7 255U",
+          "gpu": "내장 그래픽",
+          "ram_gb": 8,
+          "rrf_score": 0.015877,
+          "bm25_rank": 2,
+          "vector_rank": 4,
+          "model_code_rank": null
+        },
+        {
+          "rank": 2,
+          "product_id": "P0637",
+          "name": "노바텍 A14 에어 NVT-A14V2 (U5/내장/32GB)",
+          "model_code": "NVT-A14V2-U5-IG-32G",
+          "category": "노트북",
+          "price": 920000,
+          "cpu": "인텔 코어 울트라5 225U",
+          "gpu": "내장 그래픽",
+          "ram_gb": 32,
+          "rrf_score": 0.015512,
+          "bm25_rank": 3,
+          "vector_rank": 6,
+          "model_code_rank": null
+        },
+        {
+          "rank": 3,
+          "product_id": "P0179",
+          "name": "노바텍 A14 에어 NVT-A14 (U5/내장/8GB)",
+          "model_code": "NVT-A14-U5-IG-8G",
+          "category": "노트북",
+          "price": 710000,
+          "cpu": "인텔 코어 울트라5 225U",
+          "gpu": "내장 그래픽",
+          "ram_gb": 8,
+          "rrf_score": 0.015141,
+          "bm25_rank": 12,
+          "vector_rank": 1,
+          "model_code_rank": null
+        },
+        {
+          "rank": 4,
+          "product_id": "P0943",
+          "name": "제니스 A14 에어 ZEN-A14V3 (U7/내장/16GB)",
+          "model_code": "ZEN-A14V3-U7-IG-16G",
+          "category": "노트북",
+          "price": 800000,
+          "cpu": "인텔 코어 울트라7 255U",
+          "gpu": "내장 그래픽",
+          "ram_gb": 16,
+          "rrf_score": 0.015046,
+          "bm25_rank": 1,
+          "vector_rank": 13,
+          "model_code_rank": null
+        },
+        {
+          "rank": 5,
+          "product_id": "P0562",
+          "name": "아스트라 A14 에어 AST-A14V2 (U7/내장/8GB)",
+          "model_code": "AST-A14V2-U7-IG-8G",
+          "category": "노트북",
+          "price": 860000,
+          "cpu": "인텔 코어 울트라7 255U",
+          "gpu": "내장 그래픽",
+          "ram_gb": 8,
+          "rrf_score": 0.014289,
+          "bm25_rank": 9,
+          "vector_rank": 11,
+          "model_code_rank": null
+        }
+      ]
+    },
+    "errors": null,
+    "timestamp": "2026-12-01T02:47:41.313229+00:00"
+  }
+}

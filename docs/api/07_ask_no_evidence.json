@@ -1,0 +1,25 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/v1/chatbot/ask",
+    "body": {
+      "question": "회사 주차장 월 정기권 가격은 얼마인가요?"
+    }
+  },
+  "status_code": 200,
+  "response": {
+    "success": true,
+    "code": "SUCCESS",
+    "message": "요청이 성공적으로 처리되었습니다.",
+    "data": {
+      "question": "회사 주차장 월 정기권 가격은 얼마인가요?",
+      "department": null,
+      "answer": "제공된 사내 규정에서 질문에 대한 근거를 찾을 수 없습니다. 정확한 내용은 담당 부서에 문의해 주세요.",
+      "sources": [],
+      "retrieved_count": 4,
+      "cited_numbers": []
+    },
+    "errors": null,
+    "timestamp": "2026-12-01T02:47:27.627177+00:00"
+  }
+}

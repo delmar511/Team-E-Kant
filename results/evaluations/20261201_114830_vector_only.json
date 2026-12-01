@@ -1,0 +1,664 @@
+{
+  "summary": {
+    "mode": "vector_only",
+    "sample_count": 22,
+    "averages": {
+      "context_precision": 0.7917,
+      "context_recall": 0.9091,
+      "faithfulness": 0.9091,
+      "answer_relevancy": 0.6929
+    },
+    "nan_counts": {
+      "context_precision": 0,
+      "context_recall": 0,
+      "faithfulness": 0,
+      "answer_relevancy": 0
+    },
+    "averages_by_query_type": {
+      "exact_keyword": {
+        "context_precision": 0.8833,
+        "context_recall": 1.0,
+        "faithfulness": 0.95,
+        "answer_relevancy": 0.7887
+      },
+      "single_hop": {
+        "context_precision": 0.9167,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.6387
+      },
+      "multi_hop": {
+        "context_precision": 0.5139,
+        "context_recall": 0.6667,
+        "faithfulness": 0.75,
+        "answer_relevancy": 0.5874
+      }
+    },
+    "failure_counts": {
+      "RANKING_FAILURE": 5,
+      "PASS": 12,
+      "HALLUCINATION": 3,
+      "ANSWER_RELEVANCY_FAILURE": 4,
+      "RETRIEVAL_FAILURE": 3
+    },
+    "dominant_failure": "RANKING_FAILURE",
+    "mode_prescriptions": [
+      "[Low Recall] 1차 검색에서 정답 근거가 누락됨 -> BM25 가중치 상향(규정 코드·고유명사 질의), 부서·문서 메타데이터 Pre-filtering 적용, 1차 후보 수(First-stage K) 확대.",
+      "[Low Precision] 근거는 찾았지만 하위 순위로 밀림/노이즈 문맥 과다 -> 2단계 Re-ranking(LLM·Cross-Encoder) 도입, 최종 Top-K 축소.",
+      "[Low Faithfulness] 문맥에 없는 내용 생성 -> 시스템 프롬프트에 근거 외 생성 금지 명시, CitedAnswerOutput 스키마로 문장별 인용 강제, 인용 번호 역검증.",
+      "[Low Answer Relevancy] 질문 의도와 답변 불일치(동문서답·과잉 답변·근거 없음 응답) -> Query Rewrite, 질문 항목별로 답하도록 답변 형식 지시."
+    ]
+  },
+  "thresholds": {
+    "context_precision": 0.7,
+    "context_recall": 0.7,
+    "faithfulness": 0.7,
+    "answer_relevancy": 0.5
+  },
+  "samples": [
+    {
+      "qa_id": "GQA-01",
+      "query_type": "exact_keyword",
+      "question": "EXP-305 경비 코드의 지급 기준은 무엇인가요?",
+      "answer": "EXP-305 해외 출장 일비는 1일 미화 80달러를 정액 지급하며, 식비와 현지 교통비가 포함됩니다.",
+      "ground_truth": "EXP-305는 해외 출장 일비로 1일 미화 80달러를 정액 지급하며, 식비와 현지 교통비가 포함된다.",
+      "retrieved_chunks": [
+        "FIN-001_3_c3cbc3b3",
+        "FIN-001_1_5978f13c",
+        "FIN-001_2_4b64e62a"
+      ],
+      "source_hit": true,
+      "scores": {
+        "context_precision": 0.3333,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.6237
+      },
+      "diagnosis": {
+        "primary_failure": "RANKING_FAILURE",
+        "failure_types": [
+          "RANKING_FAILURE"
+        ],
+        "prescriptions": [
+          "[Low Precision] 근거는 찾았지만 하위 순위로 밀림/노이즈 문맥 과다 -> 2단계 Re-ranking(LLM·Cross-Encoder) 도입, 최종 Top-K 축소."
+        ]
+      }
+    },
+    {
+      "qa_id": "GQA-02",
+      "query_type": "exact_keyword",
+      "question": "LV-07 휴가는 며칠이 부여되고 언제까지 사용해야 하나요?",
+      "answer": "LV-07 리프레시 휴가는 근속 5년마다 유급 10일이 부여되며, 부여일로부터 1년 이내 사용해야 합니다.",
+      "ground_truth": "LV-07은 리프레시 휴가로 근속 5년마다 유급 10일이 부여되며, 부여일로부터 1년 이내에 사용해야 한다.",
+      "retrieved_chunks": [
+        "HR-001_5_55d428f1",
+        "HR-001_7_1b3b3431",
+        "HR-001_4_d9b7caeb"
+      ],
+      "source_hit": true,
+      "scores": {
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.8979
+      },
+      "diagnosis": {
+        "primary_failure": "PASS",
+        "failure_types": [
+          "PASS"
+        ],
+        "prescriptions": []
+      }
+    },
+    {
+      "qa_id": "GQA-03",
+      "query_type": "exact_keyword",
+      "question": "INC-P3 등급 보안사고는 언제까지 보고해야 하나요?",
+      "answer": "INC-P3 등급 보안사고는 4시간 이내 보고해야 합니다.",
+      "ground_truth": "INC-P3(보통)는 악성메일 클릭, 비인가 소프트웨어 설치 등의 사고로 4시간 이내에 보고해야 한다.",
+      "retrieved_chunks": [
+        "IT-001_5_b706651a",
+        "IT-002_1_e214ead5",
+        "GA-001_1_9e924176"
+      ],
+      "source_hit": true,
+      "scores": {
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9981
+      },
+      "diagnosis": {
+        "primary_failure": "PASS",
+        "failure_types": [
+          "PASS"
+        ],
+        "prescriptions": []
+      }
+    },
+    {
+      "qa_id": "GQA-04",
+      "query_type": "exact_keyword",
+      "question": "SEC-L3 등급 문서를 외부에 공유하려면 어떤 조건이 필요한가요?",
+      "answer": "SEC-L3 등급 문서를 외부에 공유하려면 본부장 승인과 암호화가 필수이며, 사내 메신저로 전송해서는 안 됩니다.",
+      "ground_truth": "SEC-L3(대외비) 문서를 외부에 공유하려면 본부장 승인과 암호화가 필수이며, 사내 메신저로 전송해서는 안 된다.",
+      "retrieved_chunks": [
+        "IT-001_1_3be4dcf5",
+        "GA-002_1_5a038418",
+        "IT-001_6_2e925657"
+      ],
+      "source_hit": true,
+      "scores": {
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9299
+      },
+      "diagnosis": {
+        "primary_failure": "PASS",
+        "failure_types": [
+          "PASS"
+        ],
+        "prescriptions": []
+      }
+    },
+    {
+      "qa_id": "GQA-05",
+      "query_type": "exact_keyword",
+      "question": "EXP-307 항목의 한도는 얼마인가요?",
+      "answer": "EXP-307 고객 접대비는 1인당 100,000원 한도이며, 건당 500,000원 초과 시 본부장 사전 승인이 필요합니다.",
+      "ground_truth": "EXP-307 고객 접대비는 1인당 100,000원 한도이며, 건당 500,000원을 초과하면 본부장 사전 승인이 필요하다.",
+      "retrieved_chunks": [
+        "FIN-001_3_c3cbc3b3",
+        "FIN-001_2_4b64e62a",
+        "FIN-001_1_5978f13c"
+      ],
+      "source_hit": true,
+      "scores": {
+        "context_precision": 0.5,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.6236
+      },
+      "diagnosis": {
+        "primary_failure": "RANKING_FAILURE",
+        "failure_types": [
+          "RANKING_FAILURE"
+        ],
+        "prescriptions": [
+          "[Low Precision] 근거는 찾았지만 하위 순위로 밀림/노이즈 문맥 과다 -> 2단계 Re-ranking(LLM·Cross-Encoder) 도입, 최종 Top-K 축소."
+        ]
+      }
+    },
+    {
+      "qa_id": "GQA-06",
+      "query_type": "exact_keyword",
+      "question": "HR-F-033 서식은 무엇이고 언제까지 제출해야 하나요?",
+      "answer": "HR-F-033은 평가 결과에 이의가 있는 직원이 제출하는 이의신청서이며, 결과 통보일로부터 7일 이내에 인사팀에 제출해야 합니다.",
+      "ground_truth": "HR-F-033은 인사평가 이의신청서로, 평가 결과 통보일로부터 7일 이내에 인사팀에 제출해야 한다.",
+      "retrieved_chunks": [
+        "HR-002_3_d5b8957d",
+        "HR-004_4_3556a66a",
+        "FIN-001_4_e6e7bf4e"
+      ],
+      "source_hit": true,
+      "scores": {
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 0.5,
+        "answer_relevancy": 0.8743
+      },
+      "diagnosis": {
+        "primary_failure": "HALLUCINATION",
+        "failure_types": [
+          "HALLUCINATION"
+        ],
+        "prescriptions": [
+          "[Low Faithfulness] 문맥에 없는 내용 생성 -> 시스템 프롬프트에 근거 외 생성 금지 명시, CitedAnswerOutput 스키마로 문장별 인용 강제, 인용 번호 역검증."
+        ]
+      }
+    },
+    {
+      "qa_id": "GQA-07",
+      "query_type": "single_hop",
+      "question": "쓰지 못한 연차는 다음 해로 이월할 수 있나요?",
+      "answer": "미사용 연차휴가는 다음 해 3월 31일까지 이월하여 사용할 수 있으며, 이월 한도는 5일입니다.",
+      "ground_truth": "미사용 연차휴가는 다음 해 3월 31일까지 이월하여 사용할 수 있으며, 이월 한도는 5일이다.",
+      "retrieved_chunks": [
+        "FIN-004_2_7b859d2e",
+        "HR-001_3_18b73d9c",
+        "HR-001_7_1b3b3431"
+      ],
+      "source_hit": true,
+      "scores": {
+        "context_precision": 0.5,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.4042
+      },
+      "diagnosis": {
+        "primary_failure": "RANKING_FAILURE",
+        "failure_types": [
+          "RANKING_FAILURE",
+          "ANSWER_RELEVANCY_FAILURE"
+        ],
+        "prescriptions": [
+          "[Low Precision] 근거는 찾았지만 하위 순위로 밀림/노이즈 문맥 과다 -> 2단계 Re-ranking(LLM·Cross-Encoder) 도입, 최종 Top-K 축소.",
+          "[Low Answer Relevancy] 질문 의도와 답변 불일치(동문서답·과잉 답변·근거 없음 응답) -> Query Rewrite, 질문 항목별로 답하도록 답변 형식 지시."
+        ]
+      }
+    },
+    {
+      "qa_id": "GQA-08",
+      "query_type": "single_hop",
+      "question": "법인카드를 잃어버리면 어떻게 해야 하나요?",
+      "answer": "법인카드를 분실한 경우 즉시 카드사에 사용 정지를 요청하고, 24시간 이내에 재무팀에 신고하여야 합니다.",
+      "ground_truth": "즉시 카드사에 사용 정지를 요청하고 24시간 이내에 재무팀에 신고해야 한다. 신고 지연으로 생긴 부정 사용 금액은 사용자가 부담할 수 있다.",
+      "retrieved_chunks": [
+        "FIN-002_2_cdb668fc",
+        "FIN-002_3_ef5039e2",
+        "FIN-002_1_830fea02"
+      ],
+      "source_hit": true,
+      "scores": {
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.8383
+      },
+      "diagnosis": {
+        "primary_failure": "PASS",
+        "failure_types": [
+          "PASS"
+        ],
+        "prescriptions": []
+      }
+    },
+    {
+      "qa_id": "GQA-09",
+      "query_type": "single_hop",
+      "question": "사내 비밀번호는 어떤 규칙으로 만들어야 하나요?",
+      "answer": "비밀번호는 12자 이상으로 영문 대·소문자, 숫자, 특수문자 중 3종 이상을 조합하여야 합니다.",
+      "ground_truth": "비밀번호는 12자 이상으로 영문 대·소문자, 숫자, 특수문자 중 3종 이상을 조합해야 하며, 90일마다 변경하고 최근 5회 사용한 비밀번호는 재사용할 수 없다.",
+      "retrieved_chunks": [
+        "IT-001_2_99a44da9",
+        "IT-001_0_16462a14",
+        "IT-001_4_a935ff9e"
+      ],
+      "source_hit": true,
+      "scores": {
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.6471
+      },
+      "diagnosis": {
+        "primary_failure": "PASS",
+        "failure_types": [
+          "PASS"
+        ],
+        "prescriptions": []
+      }
+    },
+    {
+      "qa_id": "GQA-10",
+      "query_type": "single_hop",
+      "question": "선임에서 책임으로 승진하려면 최소 몇 년이 필요한가요?",
+      "answer": "선임에서 책임으로 승진하려면 최소 4년의 체류연수가 필요합니다.",
+      "ground_truth": "선임에서 책임으로 승진하려면 최소 체류연수 4년이 필요하다.",
+      "retrieved_chunks": [
+        "HR-002_4_1708c3f3",
+        "HR-002_0_6ca7966d",
+        "HR-004_1_5ab23437"
+      ],
+      "source_hit": true,
+      "scores": {
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.8548
+      },
+      "diagnosis": {
+        "primary_failure": "PASS",
+        "failure_types": [
+          "PASS"
+        ],
+        "prescriptions": []
+      }
+    },
+    {
+      "qa_id": "GQA-11",
+      "query_type": "single_hop",
+      "question": "회의실을 예약하고 늦게 가면 어떻게 되나요?",
+      "answer": "예약 후 15분 이내에 입실하지 않으면 예약이 자동 취소됩니다.",
+      "ground_truth": "회의실 예약 후 15분 이내에 입실하지 않으면 예약이 자동 취소된다.",
+      "retrieved_chunks": [
+        "GA-001_0_d6e00711",
+        "FIN-001_2_4b64e62a",
+        "FIN-003_3_6c913ba3"
+      ],
+      "source_hit": true,
+      "scores": {
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.4719
+      },
+      "diagnosis": {
+        "primary_failure": "ANSWER_RELEVANCY_FAILURE",
+        "failure_types": [
+          "ANSWER_RELEVANCY_FAILURE"
+        ],
+        "prescriptions": [
+          "[Low Answer Relevancy] 질문 의도와 답변 불일치(동문서답·과잉 답변·근거 없음 응답) -> Query Rewrite, 질문 항목별로 답하도록 답변 형식 지시."
+        ]
+      }
+    },
+    {
+      "qa_id": "GQA-12",
+      "query_type": "multi_hop",
+      "question": "본인 결혼 시 받을 수 있는 경조휴가 일수와 경조금 액수는 각각 얼마인가요?",
+      "answer": "본인 결혼 시 경조휴가는 5일이며, 경조금은 1,000,000원입니다.",
+      "ground_truth": "본인 결혼 시 경조휴가는 5일이고, 경조금(EXP-410)은 1,000,000원이며 사유 발생일로부터 60일 이내에 신청해야 한다.",
+      "retrieved_chunks": [
+        "FIN-001_4_e6e7bf4e",
+        "HR-001_6_272e1879",
+        "HR-003_1_40bd8984"
+      ],
+      "source_hit": true,
+      "scores": {
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.8805
+      },
+      "diagnosis": {
+        "primary_failure": "PASS",
+        "failure_types": [
+          "PASS"
+        ],
+        "prescriptions": []
+      }
+    },
+    {
+      "qa_id": "GQA-13",
+      "query_type": "multi_hop",
+      "question": "업무용 노트북을 분실하면 언제까지 어디에 신고해야 하고, 어떤 보안사고 등급이며, 변상은 어떻게 하나요?",
+      "answer": "제공된 사내 규정에서 질문에 대한 근거를 찾을 수 없습니다. 정확한 내용은 담당 부서에 문의해 주세요.",
+      "ground_truth": "업무용 기기 분실은 1시간 이내에 보안팀(내선 7119)에 신고해야 하며 INC-P2(높음) 등급 보안사고에 해당한다. 분실한 자산은 잔존가액을 기준으로 변상한다.",
+      "retrieved_chunks": [
+        "IT-001_4_a935ff9e",
+        "IT-001_5_b706651a",
+        "IT-001_3_d99268d4"
+      ],
+      "source_hit": false,
+      "scores": {
+        "context_precision": 0.5,
+        "context_recall": 0.5,
+        "faithfulness": 0.0,
+        "answer_relevancy": 0.0
+      },
+      "diagnosis": {
+        "primary_failure": "RETRIEVAL_FAILURE",
+        "failure_types": [
+          "RETRIEVAL_FAILURE",
+          "HALLUCINATION",
+          "ANSWER_RELEVANCY_FAILURE"
+        ],
+        "prescriptions": [
+          "[Low Recall + Low Faithfulness] 근거 없이 답을 지어냄 -> 검색 보강과 함께 '문맥 밖 추측 금지·근거 없으면 고정 문구' 규칙과 score_threshold 상향.",
+          "[Low Recall] 1차 검색에서 정답 근거가 누락됨 -> BM25 가중치 상향(규정 코드·고유명사 질의), 부서·문서 메타데이터 Pre-filtering 적용, 1차 후보 수(First-stage K) 확대.",
+          "[Low Answer Relevancy] 질문 의도와 답변 불일치(동문서답·과잉 답변·근거 없음 응답) -> Query Rewrite, 질문 항목별로 답하도록 답변 형식 지시."
+        ]
+      }
+    },
+    {
+      "qa_id": "GQA-14",
+      "query_type": "multi_hop",
+      "question": "A 등급을 받은 직원의 성과급 지급률은 얼마이고, 평가 결과에 이의가 있으면 처리 기한은 어떻게 되나요?",
+      "answer": "A 등급 직원의 성과급 지급률은 150%입니다. 평가 결과에 이의가 있으면 결과 통보일로부터 7일 이내에 이의신청서(HR-F-033)를 인사팀에 제출할 수 있으며, 인사팀은 접수일로부터 14일 이내에 평가조정위원회를 열어 재심의 결과를 통보합니다.",
+      "ground_truth": "A 등급의 성과급 지급률은 150%이다. 이의가 있으면 결과 통보일로부터 7일 이내에 이의신청서(HR-F-033)를 제출하고, 인사팀은 접수일로부터 14일 이내에 재심의 결과를 통보한다.",
+      "retrieved_chunks": [
+        "HR-002_2_60f53a1f",
+        "HR-002_3_d5b8957d",
+        "HR-002_0_6ca7966d"
+      ],
+      "source_hit": true,
+      "scores": {
+        "context_precision": 0.5,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.8672
+      },
+      "diagnosis": {
+        "primary_failure": "RANKING_FAILURE",
+        "failure_types": [
+          "RANKING_FAILURE"
+        ],
+        "prescriptions": [
+          "[Low Precision] 근거는 찾았지만 하위 순위로 밀림/노이즈 문맥 과다 -> 2단계 Re-ranking(LLM·Cross-Encoder) 도입, 최종 Top-K 축소."
+        ]
+      }
+    },
+    {
+      "qa_id": "GQA-15",
+      "query_type": "multi_hop",
+      "question": "뉴욕으로 해외 출장을 갈 때 숙박비 한도, 일비, 선급금 신청 한도는 각각 얼마인가요?",
+      "answer": "뉴욕 해외 출장 숙박비 한도는 1박 미화 350달러이며, 일비는 1일 미화 80달러 정액입니다. 선급금은 예상 경비의 80%까지 신청할 수 있습니다.",
+      "ground_truth": "뉴욕 숙박비는 1박 미화 350달러, 일비(EXP-305)는 1일 미화 80달러이며, 선급금은 예상 경비의 80%까지 신청할 수 있다.",
+      "retrieved_chunks": [
+        "FIN-001_1_5978f13c",
+        "FIN-001_2_4b64e62a",
+        "FIN-001_6_f85c3d5a"
+      ],
+      "source_hit": true,
+      "scores": {
+        "context_precision": 0.5833,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.8605
+      },
+      "diagnosis": {
+        "primary_failure": "RANKING_FAILURE",
+        "failure_types": [
+          "RANKING_FAILURE"
+        ],
+        "prescriptions": [
+          "[Low Precision] 근거는 찾았지만 하위 순위로 밀림/노이즈 문맥 과다 -> 2단계 Re-ranking(LLM·Cross-Encoder) 도입, 최종 Top-K 축소."
+        ]
+      }
+    },
+    {
+      "qa_id": "GQA-16",
+      "query_type": "exact_keyword",
+      "question": "BEN-205는 얼마나 지급되나요?",
+      "answer": "BEN-205 선택적 복지포인트는 연 1,500,000포인트 지급되며, 근속 5년 이상은 300,000포인트가 추가됩니다.",
+      "ground_truth": "BEN-205 선택적 복지포인트는 연 1,500,000포인트가 지급되며, 근속 5년 이상이면 300,000포인트가 추가된다.",
+      "retrieved_chunks": [
+        "HR-003_2_0d55e687",
+        "HR-003_1_40bd8984",
+        "HR-002_2_60f53a1f"
+      ],
+      "source_hit": true,
+      "scores": {
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.5655
+      },
+      "diagnosis": {
+        "primary_failure": "PASS",
+        "failure_types": [
+          "PASS"
+        ],
+        "prescriptions": []
+      }
+    },
+    {
+      "qa_id": "GQA-17",
+      "query_type": "exact_keyword",
+      "question": "PUR-120의 결재 기준은 무엇인가요?",
+      "answer": "PUR-120 일반 구매는 1,000,000원 초과 10,000,000원 이하이며, 본부장 결재가 필요하고 견적서 2부 이상을 비교해야 합니다.",
+      "ground_truth": "PUR-120 일반 구매는 1,000,000원 초과 10,000,000원 이하 구매로, 본부장 결재를 받고 견적서 2부 이상을 비교해야 한다.",
+      "retrieved_chunks": [
+        "FIN-003_1_dcae876b",
+        "FIN-003_2_d0987e1c",
+        "FIN-003_4_98b424fa"
+      ],
+      "source_hit": true,
+      "scores": {
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.8123
+      },
+      "diagnosis": {
+        "primary_failure": "PASS",
+        "failure_types": [
+          "PASS"
+        ],
+        "prescriptions": []
+      }
+    },
+    {
+      "qa_id": "GQA-18",
+      "query_type": "exact_keyword",
+      "question": "SR-P2 요청은 언제까지 처리되나요?",
+      "answer": "SR-P2 요청은 2시간 이내 착수하고, 1영업일 이내 해결합니다.",
+      "ground_truth": "SR-P2(높음) 요청은 접수 후 2시간 이내에 착수하고 1영업일 이내에 해결해야 한다.",
+      "retrieved_chunks": [
+        "IT-002_1_e214ead5",
+        "IT-001_5_b706651a",
+        "FIN-003_2_d0987e1c"
+      ],
+      "source_hit": true,
+      "scores": {
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.8664
+      },
+      "diagnosis": {
+        "primary_failure": "PASS",
+        "failure_types": [
+          "PASS"
+        ],
+        "prescriptions": []
+      }
+    },
+    {
+      "qa_id": "GQA-19",
+      "query_type": "exact_keyword",
+      "question": "ZONE-C 출입 조건은 무엇인가요?",
+      "answer": "ZONE-C 제한구역(서버실, 연구소)은 사전 승인된 인원만 출입할 수 있으며, 출입 기록은 1년 보관합니다.",
+      "ground_truth": "ZONE-C 제한구역(서버실, 연구소)은 사전 승인된 인원만 출입할 수 있으며 출입 기록은 1년간 보관한다.",
+      "retrieved_chunks": [
+        "GA-002_1_5a038418",
+        "GA-002_0_708d77e4",
+        "FIN-001_0_c233f1eb"
+      ],
+      "source_hit": true,
+      "scores": {
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.6953
+      },
+      "diagnosis": {
+        "primary_failure": "PASS",
+        "failure_types": [
+          "PASS"
+        ],
+        "prescriptions": []
+      }
+    },
+    {
+      "qa_id": "GQA-20",
+      "query_type": "single_hop",
+      "question": "다른 예산 과목으로 예산을 돌려 쓰려면 누구의 승인이 필요한가요?",
+      "answer": "다른 예산 과목 간 전용은 재무팀장과 협의한 후 CFO 승인을 받아야 합니다.",
+      "ground_truth": "다른 예산 과목 간 전용은 재무팀장 협의 후 CFO 승인을 받아야 하며, 인건비(BGT-10)는 다른 과목으로 전용할 수 없다.",
+      "retrieved_chunks": [
+        "FIN-004_1_aa65d419",
+        "FIN-001_0_c233f1eb",
+        "FIN-004_0_82529863"
+      ],
+      "source_hit": true,
+      "scores": {
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.616
+      },
+      "diagnosis": {
+        "primary_failure": "PASS",
+        "failure_types": [
+          "PASS"
+        ],
+        "prescriptions": []
+      }
+    },
+    {
+      "qa_id": "GQA-21",
+      "query_type": "multi_hop",
+      "question": "해외 연수 중 숙박비와 일비는 어떤 기준으로 지급되고, 연수 후 2년 안에 퇴직하면 어떻게 되나요?",
+      "answer": "해외 연수 중 숙박비와 일비는 출장 및 경비 처리 규정의 해외 출장 기준을 준용합니다. 연수 종료 후 2년 이내 퇴직하면 연수 비용을 근무하지 않은 기간에 비례하여 반환해야 합니다.",
+      "ground_truth": "해외 연수 중 숙박비와 일비는 해외 출장 기준을 준용하여 숙박비 1박 미화 250달러(뉴욕·런던·도쿄 350달러), 일비 1일 미화 80달러가 적용된다. 연수 종료 후 2년 이내 퇴직하면 근무하지 않은 기간에 비례하여 연수 비용을 반환한다.",
+      "retrieved_chunks": [
+        "HR-004_2_168da75e",
+        "HR-004_3_53aef845",
+        "FIN-001_6_f85c3d5a"
+      ],
+      "source_hit": true,
+      "scores": {
+        "context_precision": 0.5,
+        "context_recall": 0.5,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9163
+      },
+      "diagnosis": {
+        "primary_failure": "RETRIEVAL_FAILURE",
+        "failure_types": [
+          "RETRIEVAL_FAILURE"
+        ],
+        "prescriptions": [
+          "[Low Recall] 1차 검색에서 정답 근거가 누락됨 -> BM25 가중치 상향(규정 코드·고유명사 질의), 부서·문서 메타데이터 Pre-filtering 적용, 1차 후보 수(First-stage K) 확대."
+        ]
+      }
+    },
+    {
+      "qa_id": "GQA-22",
+      "query_type": "multi_hop",
+      "question": "퇴사할 때 시스템 계정과 회사에서 받은 노트북은 각각 어떻게 처리되나요?",
+      "answer": "제공된 사내 규정에서 질문에 대한 근거를 찾을 수 없습니다. 정확한 내용은 담당 부서에 문의해 주세요.",
+      "ground_truth": "퇴사자의 모든 계정은 최종 근무일 18시에 비활성화되고 30일 후 삭제된다. 노트북 등 자산은 최종 근무일까지 총무팀에 반납해야 하며 반납 확인서가 있어야 퇴직 정산이 진행된다.",
+      "retrieved_chunks": [
+        "IT-001_4_a935ff9e",
+        "IT-001_3_d99268d4",
+        "IT-002_2_77eaf1f5"
+      ],
+      "source_hit": false,
+      "scores": {
+        "context_precision": 0.0,
+        "context_recall": 0.0,
+        "faithfulness": 0.5,
+        "answer_relevancy": 0.0
+      },
+      "diagnosis": {
+        "primary_failure": "RETRIEVAL_FAILURE",
+        "failure_types": [
+          "RETRIEVAL_FAILURE",
+          "HALLUCINATION",
+          "ANSWER_RELEVANCY_FAILURE"
+        ],
+        "prescriptions": [
+          "[Low Recall + Low Faithfulness] 근거 없이 답을 지어냄 -> 검색 보강과 함께 '문맥 밖 추측 금지·근거 없으면 고정 문구' 규칙과 score_threshold 상향.",
+          "[Low Recall] 1차 검색에서 정답 근거가 누락됨 -> BM25 가중치 상향(규정 코드·고유명사 질의), 부서·문서 메타데이터 Pre-filtering 적용, 1차 후보 수(First-stage K) 확대.",
+          "[Low Answer Relevancy] 질문 의도와 답변 불일치(동문서답·과잉 답변·근거 없음 응답) -> Query Rewrite, 질문 항목별로 답하도록 답변 형식 지시."
+        ]
+      }
+    }
+  ],
+  "elapsed_sec": 40.8,
+  "saved_to": null
+}
